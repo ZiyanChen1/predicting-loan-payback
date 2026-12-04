@@ -12,14 +12,21 @@ This project asks whether a machine learning model can rank borrowers by default
 predicting-loan-payback/
 ├── README.md
 ├── requirements.txt          
+├── requirements-api.txt      smaller package list for the scoring API and Docker image
 ├── .gitignore               
+├── app.py                    FastAPI app: scoring page (/) and API (/predict, /health)
+├── static/
+│   └── index.html            the loan officer's scoring page
+├── Dockerfile                builds the scoring service into a Docker image
+├── .dockerignore
 ├── 01_eda.ipynb              data audit and exploratory analysis, with interpretations
 ├── 02_modeling.ipynb         60/20/20 split, baselines, models, test-set checks, business impact, risk tiers
 ├── src/
 │   ├── eda_audit.py          reproducible audit and cleaning pipeline
 │   └── train.py              trains the final model and saves it to artifacts/
 ├── tests/
-│   └── test_model.py         reloads the saved model and checks its predictions
+│   ├── test_model.py         reloads the saved model and checks its predictions
+│   └── check_api.py          tests the running API (valid and invalid requests)
 ├── artifacts/
 │   ├── model.joblib          saved model: encoding + LightGBM in one pipeline
 │   └── model_metadata.json   input columns, output meaning, tier cutoffs, versions, reference predictions
@@ -113,7 +120,6 @@ Expected results:
 | Business impact | `reports/business_impact.png` | ≈ $97.2M (LightGBM) vs. $242.0M (lender's grade) at 80% kept |
 | Same losses, more lending | `reports/same_loss_more_lending.csv` | LightGBM approves 93.4% vs. 80.0% at $242.0M defaulted principal |
 | Risk tiers | `reports/risk_tiers.csv`, `reports/tier_sensitivity.csv` | Default rates 3.7% / 15.3% / 66.8% on the test set; all nine scenarios positive |
-| Kaggle submission | `data/submission.csv` (not tracked) | One payback probability per test `id` |
 
 #### 3.4 Saved model: `src/train.py` and `tests/test_model.py`
 ```
@@ -151,3 +157,39 @@ Step 3 already saved every table and chart inside the notebooks. Use this step o
 
 **Option B: GitHub (nothing to install)**
 Open `01_eda.ipynb` or `02_modeling.ipynb` on the repository page. GitHub shows the saved tables, charts and interpretations. Viewing only; it cannot rerun cells.
+
+### 5. Loan scoring app (FastAPI) and Docker
+The saved model also runs as a small web app for loan officers. It has two parts:
+1. **Scoring page** (`/`): a form for one applicant's 10 fields, with buttons that fill in the five invented example applicants. After **Score applicant**, it shows:
+   - the **decision**: Approve (payback probability 0.89 or above), Review (0.77 to 0.89), or Decline (below 0.77), and the next step;
+   - the **chance the loan is paid back**, on a bar that marks the two cutoffs;
+   - how often loans in that tier were **not paid back on the held-out test set** (3.7% / 15.3% / 66.8%);
+   - for Review and Decline, up to **three main risk factors**: the applicant's own details that clearly lower the score (LightGBM per-applicant contribution of at least 0.2 in log-odds). Each shows how the applicant compares with other borrowers and what the officer should check; for Decline it also shows the reason to give the applicant, in the wording of the Regulation B sample notice (Form C-1). The lender's grade and interest rate (set by the lender) and marital status (a protected basis under the Equal Credit Opportunity Act) are never listed as reasons. The comparisons use `artifacts/reference_stats.json`, aggregate statistics of the training set written by `src/train.py` (no data rows).
+   Missing or out-of-range inputs (for example, a credit score above 850) are highlighted with a plain message.
+2. **API** (`POST /predict`, `GET /health`): the same scoring for other systems, documented at `/docs`. Invalid input returns status **422** with the name of the wrong field.
+
+#### 5.1 Run the app on your computer
+With the environment active, in the project folder:
+```
+python -m uvicorn app:app --host 127.0.0.1 --port 8000
+```
+Leave this terminal open. Then:
+1. Open **http://127.0.0.1:8000** and click an example, such as **B · borderline**. Expected: **Review**, 82.5% chance of payback, three risk factors.
+2. In a second terminal (environment active, project folder), run the automatic check:
+   ```
+   python tests/check_api.py
+   ```
+   Expected: one line per invented applicant (A and E Approve, B Review, C and D Decline), three invalid requests rejected with 422, the home page available, and `All API checks passed.`
+
+Press `Ctrl+C` in the first terminal to stop the app.
+
+#### 5.2 Run the same app in Docker
+Requires Docker Desktop (running). In the project folder:
+```
+docker build -t loan-payback-api .
+docker run --rm --name loan-payback-api -p 127.0.0.1:8000:8000 loan-payback-api
+```
+The first build downloads a Python image and packages and can take several minutes. The image contains `app.py`, the page in `static/`, the saved model in `artifacts/`, the invented examples, and the packages in `requirements-api.txt`; it does not contain any Kaggle data. When the container is running, repeat steps 1 and 2 of 5.1: the results must be the same. Stop it with:
+```
+docker stop loan-payback-api
+```

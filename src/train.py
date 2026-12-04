@@ -39,6 +39,18 @@ def build_pipeline(categories):
     return Pipeline([("prep", prep), ("model", model)])
 
 
+def reference_stats(train_df):
+    return {
+        "source": "60% training set (aggregate statistics only, no rows)",
+        "overall_payback_pct": round(train_df[TARGET].mean() * 100, 1),
+        "percentiles": {col: [round(float(v), 4) for v in np.percentile(train_df[col], range(101))] for col in NUM},
+        "payback_pct_by_level": {
+            col: {level: round(rate * 100, 1) for level, rate in train_df.groupby(col)[TARGET].mean().items()}
+            for col in CAT
+        },
+    }
+
+
 def tier(prob):
     if prob >= CUTOFFS["approve_at_or_above"]:
         return "Low risk: approve"
@@ -78,6 +90,7 @@ def main():
         },
     }
     (OUT_DIR / "model_metadata.json").write_text(json.dumps(metadata, indent=2))
+    (OUT_DIR / "reference_stats.json").write_text(json.dumps(reference_stats(train_df), indent=2))
 
     print(f"Saved {OUT_DIR / 'model.joblib'}")
     print(f"Test ROC AUC: {test_auc:.4f}")

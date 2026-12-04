@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan Application Scoring</title>
+<style>
+  :root {
+    --navy: #14213d; --navy-2: #22325a; --ink: #1f2a44; --muted: #6b7486; --faint: #9aa1ae;
+    --line: #e3dfd5; --field: #cfcabd; --cream: #f3efe6; --paper: #f7f5f0; --white: #fff;
+    --orange: #9a5408; --gold: #e8a33d;
+    --approve: #2e7d4f; --approve-bg: #e8f3ec; --approve-bar: #9fd0b3;
+    --review: #a86200; --review-bg: #fcf2df; --review-bar: #f2cf8a;
+    --decline: #b3362c; --decline-bg: #f9e6e3; --decline-bar: #eab3ac;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 14.5px/1.5 Inter, "Segoe UI", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+
+  header { background: var(--navy); color: var(--white); }
+  .head { max-width: 1200px; margin: 0 auto; padding: 22px 32px 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .eyebrow { color: var(--gold); font-size: 11.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+  h1 { margin: 6px 0 4px; font-size: 26px; letter-spacing: -0.3px; }
+  .head p { margin: 0; color: #c3cad8; font-size: 14px; max-width: 560px; }
+  .stats { display: flex; gap: 8px; flex-wrap: wrap; }
+  .stat { border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 7px 12px; min-width: 104px; }
+  .stat.model { max-width: 230px; }
+  .stat b { display: block; font-size: 16px; color: var(--white); white-space: nowrap; }
+  .stat b i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; vertical-align: 2px; }
+  .stat span { display: block; font-size: 11.5px; line-height: 1.35; color: #aab3c5; }
+
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 32px 40px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: start; }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 2px rgba(20,33,61,.04); }
+  .card-head { padding: 18px 22px 0; }
+  .card-body { padding: 16px 22px 22px; }
+  .step { font-size: 11.5px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--orange); }
+  h2 { margin: 2px 0 0; font-size: 18px; color: var(--navy); }
+
+  .examples { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 14px 0 4px; }
+  .ex { border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 8px 10px; text-align: left; cursor: pointer; font: inherit; color: var(--ink); transition: border-color .15s, background .15s; }
+  .ex:hover { border-color: var(--gold); background: var(--white); }
+  .ex.on { border-color: var(--navy); background: var(--white); box-shadow: inset 0 0 0 1px var(--navy); }
+  .ex b { display: block; font-size: 13px; }
+  .ex span { font-size: 11.5px; color: var(--muted); }
+  .ex-note { font-size: 12px; color: var(--faint); margin: 0 0 6px; }
+
+  .section { margin-top: 18px; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--navy); margin-bottom: 10px; }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+  .wide { grid-column: 1 / -1; }
+
+  .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+  .control { position: relative; }
+  .control input, .control select { width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--field); border-radius: 7px; font: inherit; color: var(--ink); background: var(--white); transition: border-color .15s, box-shadow .15s; }
+  .control select { appearance: none; -webkit-appearance: none; padding-right: 34px; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 17px) 17px, calc(100% - 12px) 17px; background-size: 5px 5px; background-repeat: no-repeat; }
+  .control input:focus, .control select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232,163,61,.2); }
+  .control .pre, .control .suf { position: absolute; top: 0; height: 40px; display: flex; align-items: center; color: var(--muted); font-size: 14px; pointer-events: none; }
+  .control .pre { left: 12px; }
+  .control .suf { right: 12px; }
+  .control.has-pre input { padding-left: 26px; }
+  .control.has-suf input { padding-right: 30px; }
+  .help { margin-top: 5px; font-size: 12px; color: var(--muted); }
+  .help b { color: var(--ink); font-weight: 600; white-space: nowrap; }
+  .warn { display: none; margin-top: 5px; font-size: 12px; color: var(--review); }
+  .err { display: none; margin-top: 5px; font-size: 12px; color: var(--decline); font-weight: 600; }
+  .field.is-warn .warn { display: block; }
+  .field.is-warn input { border-color: var(--gold); }
+  .field.is-bad .err { display: block; }
+  .field.is-bad input, .field.is-bad select { border-color: var(--decline); background: #fff8f7; }
+  .purpose-note { margin-top: 6px; font-size: 12.5px; background: var(--cream); border-radius: 6px; padding: 6px 10px; }
+
+  .actions { display: flex; gap: 10px; margin-top: 22px; }
+  .primary { flex: 1; height: 46px; background: var(--navy); color: var(--white); border: 0; border-radius: 8px; font: inherit; font-weight: 700; font-size: 15.5px; cursor: pointer; transition: background .15s; }
+  .primary:hover { background: var(--navy-2); }
+  .primary:disabled { opacity: .7; cursor: wait; }
+  .secondary { height: 46px; padding: 0 18px; background: var(--white); border: 1px solid var(--field); border-radius: 8px; font: inherit; color: var(--ink); cursor: pointer; }
+  .secondary:hover { border-color: var(--muted); }
+
+  .result { position: sticky; top: 16px; }
+  .empty { text-align: center; padding: 36px 16px 30px; color: var(--muted); }
+  .empty svg { margin-bottom: 10px; }
+  .empty b { display: block; color: var(--navy); font-size: 15.5px; margin-bottom: 4px; }
+
+  .banner { border-radius: 9px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .banner .lvl { font-size: 11.5px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+  .banner .word { font-size: 32px; font-weight: 800; line-height: 1.1; letter-spacing: -0.5px; }
+  .banner .pct { text-align: right; }
+  .banner .pct b { display: block; font-size: 28px; line-height: 1.1; color: var(--navy); }
+  .banner .pct span { font-size: 11.5px; color: var(--muted); }
+  .Approve { background: var(--approve-bg); color: var(--approve); }
+  .Review { background: var(--review-bg); color: var(--review); }
+  .Decline { background: var(--decline-bg); color: var(--decline); }
+  .next { margin: 12px 0 0; font-size: 14.5px; }
+  .next b { color: var(--navy); }
+
+  .meter { margin: 20px 0 6px; }
+  .meter-title { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+  .track { position: relative; height: 12px; border-radius: 6px; display: flex; overflow: visible; }
+  .track span { height: 100%; }
+  .track span:first-child { border-radius: 6px 0 0 6px; }
+  .track span:nth-child(3) { border-radius: 0 6px 6px 0; }
+  .pin { position: absolute; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: var(--white); border: 4px solid var(--navy); transform: translate(-50%, -50%); box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+  .ticks { position: relative; height: 18px; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+  .ticks span { position: absolute; transform: translateX(-50%); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+  .fact { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 18px; }
+  .fact div { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .fact b { display: block; font-size: 20px; color: var(--navy); }
+  .fact span { font-size: 12px; color: var(--muted); }
+
+  h3 { margin: 0 0 10px; font-size: 14px; color: var(--navy); }
+  .factor { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .factor:first-of-type { border-top: 0; padding-top: 2px; }
+  .num { width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: var(--white); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .factor b { display: block; font-size: 14px; }
+  .factor span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .factor .cmp { color: var(--ink); }
+  .factor em { font-style: normal; font-weight: 600; color: var(--ink); }
+  .factor .why { margin-top: 6px; background: var(--decline-bg); color: #7a2a22; border-radius: 6px; padding: 6px 9px; }
+  .factor .why em { color: #7a2a22; }
+  .factor .why small { display: block; font-size: 11.5px; opacity: .85; margin-top: 2px; }
+  .factor .todo { margin-top: 6px; background: var(--review-bg); color: #6d4200; border-radius: 6px; padding: 6px 9px; }
+  .factor-note { font-size: 12px; color: var(--muted); margin: -4px 0 8px; }
+  .clear-note { font-size: 13.5px; color: var(--muted); margin: 0; }
+  .caution { margin-top: 14px; background: var(--review-bg); color: #6d4200; border-radius: 8px; padding: 9px 12px; font-size: 12.5px; }
+  .foot { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .foot a { color: #2f5d9a; }
+
+  @media (max-width: 960px) {
+    main { grid-template-columns: 1fr; padding: 16px; }
+    .result { position: static; }
+    .examples { grid-template-columns: repeat(3, 1fr); }
+    .head { padding: 18px 16px; }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .examples { grid-template-columns: repeat(2, 1fr); }
+    .fact { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="head">
+    <div>
+      <div class="eyebrow">Predicting Loan Payback · Loan officer tool</div>
+      <h1>Loan Application Scoring</h1>
+      <p>Enter one applicant to get the chance the loan is paid back, an Approve / Review / Decline decision, and the reasons behind it.</p>
+    </div>
+    <div class="stats">
+      <div class="stat model"><b>92%</b><span>Ranks a repaid borrower above an unpaid one (test ROC AUC 0.921)</span></div>
+      <div class="stat tier"><b><i style="background:var(--approve-bar)"></i>≥ 0.89</b><span>Approve</span></div>
+      <div class="stat tier"><b><i style="background:var(--review-bar)"></i>0.77 – 0.89</b><span>Review</span></div>
+      <div class="stat tier"><b><i style="background:var(--decline-bar)"></i>&lt; 0.77</b><span>Decline</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="card-head">
+      <div class="step">Step 1</div>
+      <h2>Applicant details</h2>
+      <div class="examples" id="examples"></div>
+      <p class="ex-note">Example applicants are invented for testing, not real borrowers.</p>
+    </div>
+
+    <form class="card-body" id="form" novalidate>
+      <div class="section">
+        <div class="section-title">Borrower</div>
+        <div class="grid">
+          <div class="field">
+            <label for="employment_status">Employment status</label>
+            <div class="control"><select id="employment_status" name="employment_status">
+              <option>Employed</option><option>Self-employed</option><option>Retired</option><option>Student</option><option>Unemployed</option>
+            </select></div>
+            <div class="err"></div>
+          </div>
+          <div class="field" data-typical="15000,94000" data-range="6000,394000" data-fmt="money">
+            <label for="annual_income">Annual income</label>
+            <div class="control has-pre"><span class="pre">$</span><input id="annual_income" name="annual_income" type="number" min="1" step="any" placeholder="45000"></div>
+            <div class="help">Before tax. Typical: <b>$15k – $94k</b></div>
+            <div class="warn"></div><div class="err"></div>
+          </div>
+          <div class="field">
+            <label for="marital_status">Marital status</label>
+            <div class="control"><select id="marital_status" name="marital_status"><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div>
+            <div class="err"></div>
+          </div>
+          <div class="field">
+            <label for="education_level">Education level</label>
+            <div class="control"><select id="education_level" name="education_level"><option>High School</option><option>Bachelor's</option><option>Master's</option><option>PhD</option><option>Other</option></select></div>
+            <div class="err"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Credit</div>
+        <div class="grid">
+          <div class="field" data-typical="580,770" data-range="395,849">
+            <label for="credit_score">Credit score</label>
+            <div class="control"><input id="credit_score" name="credit_score" type="number" min="300" max="850" step="1" placeholder="680"></div>
+            <div class="help">300 to 850. Typical: <b>580 – 770</b></div>
+            <div class="warn"></div><div class="err"></div>
+          </div>
+          <div class="field" data-typical="0.05,0.26" data-range="0.011,0.627">
+            <label for="debt_to_income_ratio">Debt-to-income ratio</label>
+            <div class="control"><input id="debt_to_income_ratio" name="debt_to_income_ratio" type="number" min="0.01" max="5" step="0.01" placeholder="0.12"></div>
+            <div class="help">Monthly debt ÷ monthly income. Typical: <b>0.05 – 0.26</b></div>
+            <div class="warn"></div><div class="err"></div>
+          </div>
+          <div class="field">
+            <label for="grade_subgrade">Lender's internal grade</label>
+            <div class="control"><select id="grade_subgrade" name="grade_subgrade"></select></div>
+            <div class="help">The lender's own risk rating: A1 (best) to F5 (worst)</div>
+            <div class="err"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Loan</div>
+        <div class="grid">
+          <div class="field" data-typical="3000,27000" data-range="500,49000" data-fmt="money">
+            <label for="loan_amount">Loan amount</label>
+            <div class="control has-pre"><span class="pre">$</span><input id="loan_amount" name="loan_amount" type="number" min="1" step="any" placeholder="15000"></div>
+            <div class="help">Typical: <b>$3k – $27k</b> (largest $49k)</div>
+            <div class="warn"></div><div class="err"></div>
+          </div>
+          <div class="field" data-typical="9,16" data-range="3.2,21" data-fmt="pct">
+            <label for="interest_rate">Interest rate</label>
+            <div class="control has-suf"><input id="interest_rate" name="interest_rate" type="number" min="0.1" max="100" step="0.1" placeholder="12.4"><span class="suf">%</span></div>
+            <div class="help">Annual rate from the lender's pricing. Typical: <b>9% – 16%</b></div>
+            <div class="warn"></div><div class="err"></div>
+          </div>
+          <div class="field wide">
+            <label for="loan_purpose">Loan purpose</label>
+            <div class="control"><select id="loan_purpose" name="loan_purpose">
+              <option>Debt consolidation</option><option>Home</option><option>Car</option><option>Education</option><option>Business</option><option>Medical</option><option>Vacation</option><option>Other</option>
+            </select></div>
+            <div class="purpose-note" id="purpose-note"></div>
+            <div class="help">All loans here are unsecured personal loans, not mortgages, auto loans, student loans, or business loans.</div>
+            <div class="err"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" type="submit" id="go">Score applicant</button>
+        <button class="secondary" type="button" id="clear">Clear</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card result" id="result"></section>
+</main>
+
+<script>
+const NUMBERS = ["annual_income", "debt_to_income_ratio", "credit_score", "loan_amount", "interest_rate"];
+const EXAMPLES = { A: "Low risk", B: "Borderline", C: "High debt", D: "Unemployed", E: "Retired" };
+const PURPOSES = {
+  "Debt consolidation": "Pay off higher-interest debt, such as credit cards, with one loan at a lower rate.",
+  "Home": "Home repairs, improvements, or furniture. Not a mortgage to buy a home.",
+  "Car": "Car repairs or a low-cost used car. Not a standard auto loan.",
+  "Education": "Course, training, or study costs. Not a student loan.",
+  "Business": "Small costs for a self-employed borrower, such as tools or stock. Not a business loan.",
+  "Medical": "Medical or dental bills.",
+  "Vacation": "Travel costs.",
+  "Other": "Any other personal expense.",
+};
+const DECLINE = 0.77, APPROVE = 0.89;
+const form = document.getElementById("form");
+const result = document.getElementById("result");
+const go = document.getElementById("go");
+
+const EMPTY = `
+  <div class="card-head"><div class="step">Step 2</div><h2>Decision</h2></div>
+  <div class="card-body"><div class="empty">
+    <svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><path d="M6 36a26 26 0 0 1 52 0" fill="none" stroke="#e3dfd5" stroke-width="8" stroke-linecap="round"/><path d="M6 36a26 26 0 0 1 36-24" fill="none" stroke="#e8a33d" stroke-width="8" stroke-linecap="round"/><circle cx="32" cy="36" r="4" fill="#14213d"/><path d="M32 36L46 18" stroke="#14213d" stroke-width="3" stroke-linecap="round"/></svg>
+    <b>No applicant scored yet</b>Choose an example above or fill in the form, then click <i>Score applicant</i>.
+  </div></div>`;
+result.innerHTML = EMPTY;
+
+const grade = form.elements.grade_subgrade;
+for (const l of "ABCDEF") for (let n = 1; n <= 5; n++) grade.add(new Option(l + n));
+grade.value = "C3";
+
+const purpose = form.elements.loan_purpose;
+const purposeNote = document.getElementById("purpose-note");
+const updatePurpose = () => { purposeNote.textContent = PURPOSES[purpose.value] || ""; };
+purpose.addEventListener("change", updatePurpose);
+updatePurpose();
+
+function fmt(v, kind) {
+  if (kind === "money") return "$" + Number(v).toLocaleString("en-US", { maximumFractionDigits: 0 });
+  if (kind === "pct") return v + "%";
+  return String(v);
+}
+
+function checkRange(field) {
+  const input = field.querySelector("input");
+  const warn = field.querySelector(".warn");
+  field.classList.remove("is-warn");
+  if (!input || !field.dataset.range || input.value === "") return false;
+  const [lo, hi] = field.dataset.range.split(",").map(Number);
+  const v = Number(input.value);
+  if (v < lo || v > hi) {
+    warn.textContent = `Outside the data the model learned from (${fmt(lo, field.dataset.fmt)} – ${fmt(hi, field.dataset.fmt)}). Treat the score with caution.`;
+    field.classList.add("is-warn");
+    return true;
+  }
+  return false;
+}
+form.querySelectorAll(".field[data-range] input").forEach(i => i.addEventListener("input", () => checkRange(i.closest(".field"))));
+
+function clearErrors() {
+  form.querySelectorAll(".field").forEach(f => { f.classList.remove("is-bad"); f.querySelector(".err").textContent = ""; });
+}
+
+function fill(row) {
+  for (const [k, v] of Object.entries(row)) if (form.elements[k]) form.elements[k].value = v;
+  updatePurpose();
+  clearErrors();
+  form.querySelectorAll(".field[data-range]").forEach(checkRange);
+}
+
+fetch("/examples").then(r => r.json()).then(rows => {
+  const box = document.getElementById("examples");
+  for (const row of rows) {
+    const { applicant, ...fields } = row;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ex";
+    b.innerHTML = `<b>Applicant ${applicant}</b><span>${EXAMPLES[applicant] || "Example"}</span>`;
+    b.onclick = () => {
+      box.querySelectorAll(".ex").forEach(x => x.classList.remove("on"));
+      b.classList.add("on");
+      fill(fields);
+      form.requestSubmit();
+    };
+    box.appendChild(b);
+  }
+});
+
+document.getElementById("clear").onclick = () => {
+  form.reset(); grade.value = "C3"; updatePurpose(); clearErrors();
+  form.querySelectorAll(".field").forEach(f => f.classList.remove("is-warn"));
+  document.querySelectorAll(".ex").forEach(x => x.classList.remove("on"));
+  result.innerHTML = EMPTY;
+};
+
+function friendly(msg) {
+  return msg.replace(/^Input should be /, "Must be ").replace(/^Field required$/, "Please fill this in.");
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  clearErrors();
+  const body = {};
+  for (const el of form.elements) {
+    if (!el.name) continue;
+    if (NUMBERS.includes(el.name)) { if (el.value !== "") body[el.name] = Number(el.value); }
+    else body[el.name] = el.value;
+  }
+  go.disabled = true; go.textContent = "Scoring…";
+  try {
+    const res = await fetch("/predict", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const data = await res.json();
+    if (res.status === 422) {
+      for (const d of data.detail) {
+        const el = form.elements[d.loc[d.loc.length - 1]];
+        if (!el) continue;
+        const field = el.closest(".field");
+        field.classList.add("is-bad");
+        field.querySelector(".err").textContent = friendly(d.msg);
+      }
+      result.innerHTML = `<div class="card-head"><div class="step">Step 2</div><h2>Decision</h2></div>
+        <div class="card-body"><div class="empty"><b>Please check the highlighted fields</b>The applicant could not be scored because some inputs are missing or not allowed.</div></div>`;
+      return;
+    }
+    const outside = [...form.querySelectorAll(".field[data-range]")].filter(checkRange).map(f => f.querySelector("label").textContent);
+    show(data, outside);
+  } finally {
+    go.disabled = false; go.textContent = "Score applicant";
+  }
+});
+
+function show(d, outside) {
+  const p = d.payback_probability * 100;
+  const factors = d.main_risk_factors.length
+    ? d.main_risk_factors.map((f, i) => `<div class="factor"><div class="num">${i + 1}</div><div>
+        <b>${f.factor}: ${f.value}</b>
+        <span class="cmp">${f.compared_with_others}</span>
+        <span class="chk"><em>Check:</em> ${f.what_to_check}</span>
+        ${f.reason_for_applicant ? `<span class="why"><em>Suggested reason for the decline notice:</em> “${f.reason_for_applicant}” <small>Confirm after verifying the application.</small></span>` : ""}
+        ${f.reason_note ? `<span class="todo">${f.reason_note}</span>` : ""}
+      </div></div>`).join("")
+    : d.decision === "Approve"
+      ? `<p class="clear-note">No risk factors to check: the applicant is in the low-risk tier.</p>`
+      : `<p class="clear-note">No single factor stands out; several small factors together lower the score.</p>`;
+  const caution = outside.length
+    ? `<div class="caution"><b>Caution:</b> ${outside.join(", ")} ${outside.length > 1 ? "are" : "is"} outside the data the model learned from, so this score is less reliable.</div>`
+    : "";
+  result.innerHTML = `
+    <div class="card-head"><div class="step">Step 2</div><h2>Decision</h2></div>
+    <div class="card-body">
+      <div class="banner ${d.decision}">
+        <div><div class="lvl">${d.risk_level}</div><div class="word">${d.decision}</div></div>
+        <div class="pct"><b>${p.toFixed(1)}%</b><span>chance of payback</span></div>
+      </div>
+      <p class="next"><b>Next step:</b> ${d.next_step}</p>
+
+      <div class="meter">
+        <div class="meter-title">Where this applicant falls</div>
+        <div class="track">
+          <span style="width:${DECLINE * 100}%;background:var(--decline-bar)"></span>
+          <span style="width:${(APPROVE - DECLINE) * 100}%;background:var(--review-bar)"></span>
+          <span style="width:${(1 - APPROVE) * 100}%;background:var(--approve-bar)"></span>
+          <div class="pin" style="left:${p}%"></div>
+        </div>
+        <div class="ticks">
+          <span style="left:0;transform:none">0%</span>
+          <span style="left:${DECLINE * 100}%">77%</span>
+          <span style="left:${APPROVE * 100}%">89%</span>
+          <span style="left:100%;transform:translateX(-100%)">100%</span>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--decline-bar)"></i>Decline: below 77%</span>
+          <span><i style="background:var(--review-bar)"></i>Review: 77–89%</span>
+          <span><i style="background:var(--approve-bar)"></i>Approve: 89% or more</span>
+        </div>
+      </div>
+
+      <div class="fact">
+        <div><b>${d.tier_default_rate_on_test_set.toFixed(1)}%</b><span>of ${d.decision} loans were not paid back on the held-out test set</span></div>
+        <div><b>${d.tier_share_of_test_loans.toFixed(1)}%</b><span>of test-set loans fell in the ${d.decision} tier</span></div>
+      </div>
+
+      <h3>${d.decision === "Approve" ? "Risk factors" : "Main risk factors to check"}</h3>
+      ${d.decision === "Approve" ? "" : `<p class="factor-note">Applicant details that clearly lower the score. The lender's grade and interest rate (set by the lender) and marital status (a protected basis under the Equal Credit Opportunity Act) are never listed as reasons.</p>`}
+      ${factors}
+      ${caution}
+      <div class="foot">LightGBM model trained on 356,396 approved loans (Kaggle S5E11, synthetic data). The score supports the loan officer's decision; it does not replace it. Developers: <a href="/docs">API documentation</a>.</div>
+    </div>`;
+}
+</script>
+</body>
+</html>
