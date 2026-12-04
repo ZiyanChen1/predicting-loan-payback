@@ -11,8 +11,7 @@ This project asks whether a machine learning model can rank borrowers by default
 ```
 predicting-loan-payback/
 ├── README.md
-├── requirements.txt          
-├── requirements-api.txt      smaller package list for the scoring API and Docker image
+├── requirements.txt          pinned packages for the analysis, the scoring app and the Docker image
 ├── .gitignore               
 ├── app.py                    FastAPI app: scoring page (/) and API (/predict, /health)
 ├── static/
@@ -189,7 +188,7 @@ Requires Docker Desktop (running). In the project folder:
 docker build -t loan-payback-api .
 docker run --rm --name loan-payback-api -p 127.0.0.1:8000:8000 loan-payback-api
 ```
-The first build downloads a Python image and packages and can take several minutes. The image contains `app.py`, the page in `static/`, the saved model in `artifacts/`, the invented examples, and the packages in `requirements-api.txt`; it does not contain any Kaggle data. When the container is running, repeat steps 1 and 2 of 5.1: the results must be the same. Stop it with:
+The first build downloads a Python image and packages and can take several minutes. The image contains `app.py`, the page in `static/`, the saved model in `artifacts/`, the invented examples, and the packages in `requirements.txt`; it does not contain any Kaggle data. When the container is running, repeat steps 1 and 2 of 5.1: the results must be the same. Stop it with:
 ```
 docker stop loan-payback-api
 ```
