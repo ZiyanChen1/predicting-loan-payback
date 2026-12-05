@@ -164,6 +164,7 @@ class FieldCheck(BaseModel):
 class DataCheck(BaseModel):
     status: Literal["Similar to training data", "Some shift", "Check before use", "Too few rows"]
     message: str
+    what_to_do: str
     fields: list[FieldCheck]
 
 
@@ -287,6 +288,7 @@ def data_check(frame):
         return DataCheck(
             status="Too few rows",
             message=f"The data check needs at least {MIN_CHECK_ROWS} scored rows; this file has {len(frame)}.",
+            what_to_do="Use the decisions as usual; to check the data, score a file with more rows.",
             fields=[],
         )
     fields = [check_field(name, frame[name]) for name in INPUT_COLUMNS]
@@ -299,17 +301,23 @@ def data_check(frame):
                 f"These applicants differ a lot from the loans the model learned from ({', '.join(major)}). "
                 "The scores are less reliable, and the test-set default rates for each tier may not apply."
             ),
+            what_to_do=(
+                "Use the scores only to rank applicants, and do not rely on the tier default rates "
+                "until the model is re-checked on recent loans."
+            ),
             fields=fields,
         )
     if some:
         return DataCheck(
             status="Some shift",
             message=f"Mostly similar to the loans the model learned from. Watch: {', '.join(some)}.",
+            what_to_do="Use the decisions, and watch these fields in the next files.",
             fields=fields,
         )
     return DataCheck(
         status="Similar to training data",
         message="These applicants look like the loans the model learned from, so the scores and tier default rates should apply.",
+        what_to_do="Use the decisions as usual.",
         fields=fields,
     )
 
