@@ -1,0 +1,1001 @@
+application_id,annual_income,debt_to_income_ratio,credit_score,loan_amount,interest_rate,grade_subgrade,marital_status,education_level,employment_status,loan_purpose
+S0001,23700,0.212,748,17500,14.23,B3,Married,High School,Employed,Debt consolidation
+S0002,24500,0.129,585,15400,11.34,E5,Single,Bachelor's,Unemployed,Business
+S0003,45900,0.117,718,12000,15.46,C1,Married,High School,Unemployed,Home
+S0004,15900,0.097,585,7700,9.99,E5,Single,Bachelor's,Unemployed,Debt consolidation
+S0005,36200,0.207,560,4400,14.44,F4,Single,High School,Unemployed,Car
+S0006,42600,0.143,742,17400,12.32,C2,Single,High School,Employed,Other
+S0007,19100,0.236,614,16900,12.99,D5,Married,Other,Unemployed,Car
+S0008,13800,0.141,592,15900,12.54,F1,Married,Bachelor's,Unemployed,Business
+S0009,24000,0.236,730,16200,11.65,C1,Single,Master's,Employed,Debt consolidation
+S0010,38700,0.186,659,24900,14.36,D4,Single,High School,Employed,Debt consolidation
+S0011,34500,0.154,676,28700,13.13,C4,Married,Bachelor's,Unemployed,Debt consolidation
+S0012,17700,0.19,693,13100,10.33,C3,Single,High School,Employed,Other
+S0013,28400,0.189,682,10000,13.02,C4,Single,Other,Employed,Business
+S0014,39100,0.091,715,8700,12.22,C4,Married,Bachelor's,Employed,Debt consolidation
+S0015,28100,0.209,674,8800,13.72,D2,Married,PhD,Student,Debt consolidation
+S0016,37500,0.094,725,28000,13.57,C1,Married,Bachelor's,Employed,Debt consolidation
+S0017,51200,0.149,659,14500,12.07,D2,Married,Bachelor's,Employed,Education
+S0018,39400,0.14,616,8900,12.67,D5,Married,High School,Employed,Debt consolidation
+S0019,27100,0.196,723,9400,10.63,C2,Widowed,Bachelor's,Unemployed,Debt consolidation
+S0020,19000,0.098,765,17300,11.33,B4,Single,Bachelor's,Retired,Other
+S0021,25800,0.182,735,14600,11.32,C2,Single,High School,Employed,Debt consolidation
+S0022,30600,0.203,595,18400,14.61,F2,Single,Bachelor's,Student,Other
+S0023,48300,0.115,678,29000,12.09,D1,Married,Master's,Unemployed,Home
+S0024,44600,0.155,703,12300,11.92,C3,Married,Master's,Employed,Home
+S0025,25100,0.125,692,25600,11.95,C4,Single,High School,Employed,Education
+S0026,49300,0.194,731,10200,11.67,C2,Married,Bachelor's,Employed,Car
+S0027,29300,0.24,809,10100,9.49,A3,Married,High School,Employed,Debt consolidation
+S0028,40000,0.144,699,28900,11.75,C3,Single,High School,Unemployed,Other
+S0029,16500,0.089,744,18300,10.09,C1,Single,High School,Student,Debt consolidation
+S0030,16400,0.261,664,18700,14.02,C3,Married,Bachelor's,Employed,Debt consolidation
+S0031,20200,0.157,686,25400,15.41,D3,Widowed,Master's,Unemployed,Car
+S0032,48100,0.097,747,14600,11.92,B3,Married,High School,Unemployed,Car
+S0033,39300,0.189,640,14600,12.61,D3,Married,Master's,Unemployed,Other
+S0034,46900,0.133,691,9200,11.2,C5,Married,Master's,Unemployed,Other
+S0035,38100,0.096,698,15300,14.95,C5,Married,Master's,Employed,Other
+S0036,27600,0.114,654,16300,12.13,D2,Single,Bachelor's,Employed,Car
+S0037,30800,0.162,718,16600,14.13,C1,Single,Bachelor's,Student,Debt consolidation
+S0038,35900,0.112,720,12300,12.89,C1,Single,Bachelor's,Self-employed,Other
+S0039,47400,0.094,695,7700,12.64,C3,Single,High School,Employed,Debt consolidation
+S0040,28500,0.091,639,12100,14.27,D3,Married,Bachelor's,Employed,Debt consolidation
+S0041,48300,0.12,646,4900,12.48,D3,Single,Master's,Unemployed,Debt consolidation
+S0042,36700,0.188,688,3100,13.29,C3,Single,Bachelor's,Self-employed,Debt consolidation
+S0043,46500,0.115,642,6800,13.69,D3,Single,Bachelor's,Employed,Home
+S0044,30200,0.125,713,1800,8.87,C2,Married,PhD,Employed,Home
+S0045,39900,0.207,717,23600,11.09,C1,Single,Master's,Unemployed,Home
+S0046,25600,0.168,600,4200,9.71,E4,Married,Bachelor's,Employed,Home
+S0047,31500,0.34,699,10500,12.19,C3,Single,Bachelor's,Unemployed,Debt consolidation
+S0048,20800,0.218,709,24400,9.01,C3,Married,Bachelor's,Self-employed,Debt consolidation
+S0049,16200,0.272,706,9600,14.43,C4,Married,Master's,Employed,Car
+S0050,12700,0.144,726,16300,14.26,B5,Married,Bachelor's,Employed,Car
+S0051,40400,0.199,709,23100,11.64,C4,Divorced,High School,Employed,Other
+S0052,28900,0.571,628,13400,13.66,D5,Married,Bachelor's,Employed,Debt consolidation
+S0053,48500,0.089,651,18300,7.9,D4,Single,Bachelor's,Unemployed,Car
+S0054,46700,0.136,708,17800,14.69,C2,Married,Other,Retired,Debt consolidation
+S0055,26800,0.192,726,8200,12.46,C1,Married,Master's,Unemployed,Home
+S0056,51300,0.099,642,24300,13.29,D1,Single,Other,Employed,Car
+S0057,35800,0.092,675,17500,12.02,C3,Single,Master's,Employed,Home
+S0058,44200,0.143,616,8000,10.73,D4,Single,Master's,Unemployed,Debt consolidation
+S0059,27600,0.092,714,23200,9.8,C2,Married,High School,Unemployed,Car
+S0060,19800,0.095,731,20800,13.95,B5,Single,High School,Employed,Debt consolidation
+S0061,18300,0.091,578,24800,12.79,F3,Single,Bachelor's,Self-employed,Vacation
+S0062,18600,0.188,732,16800,14.58,C2,Married,Master's,Employed,Debt consolidation
+S0063,36300,0.091,653,18900,12.47,C5,Single,Master's,Unemployed,Debt consolidation
+S0064,16600,0.261,664,7600,13.34,D2,Married,Bachelor's,Employed,Education
+S0065,10800,0.152,672,24100,9.61,C5,Single,Master's,Employed,Car
+S0066,46600,0.123,748,6700,14.47,B2,Married,Bachelor's,Employed,Debt consolidation
+S0067,16200,0.095,664,15200,11.27,D1,Divorced,High School,Unemployed,Home
+S0068,28800,0.122,727,12700,13.03,B4,Married,Bachelor's,Employed,Car
+S0069,29800,0.1,831,16800,12.05,A2,Married,High School,Employed,Medical
+S0070,37000,0.23,710,29400,13.4,C3,Widowed,Bachelor's,Retired,Debt consolidation
+S0071,30400,0.144,708,27200,12.76,C2,Single,Bachelor's,Unemployed,Medical
+S0072,49800,0.09,708,10300,7.71,C1,Single,Bachelor's,Employed,Debt consolidation
+S0073,43800,0.27,690,18900,12.19,C5,Single,Other,Employed,Car
+S0074,35000,0.393,562,20100,16.59,F3,Single,Bachelor's,Unemployed,Home
+S0075,36800,0.471,668,1300,11.81,D2,Single,High School,Employed,Debt consolidation
+S0076,30500,0.102,662,23200,11.99,D1,Married,Bachelor's,Employed,Debt consolidation
+S0077,51100,0.142,633,15300,14.69,D3,Married,Master's,Employed,Debt consolidation
+S0078,21900,0.185,712,15300,14.58,C4,Married,High School,Employed,Debt consolidation
+S0079,39700,0.094,633,9900,9.51,D5,Single,Bachelor's,Retired,Car
+S0080,34200,0.128,635,15200,12.83,D3,Married,High School,Employed,Car
+S0081,13000,0.111,601,13800,13.56,E1,Married,High School,Employed,Debt consolidation
+S0082,24500,0.229,661,1500,8.79,D2,Single,Bachelor's,Unemployed,Debt consolidation
+S0083,49400,0.09,674,7700,13.69,C5,Single,High School,Unemployed,Debt consolidation
+S0084,45000,0.263,759,24900,12.36,B2,Married,Master's,Employed,Debt consolidation
+S0085,9400,0.09,600,10400,9.96,D5,Single,High School,Retired,Business
+S0086,24500,0.263,719,24500,14.73,C4,Single,High School,Employed,Medical
+S0087,8600,0.133,643,15000,12.3,D4,Single,Bachelor's,Self-employed,Debt consolidation
+S0088,46400,0.097,733,18000,10.73,B3,Single,Bachelor's,Unemployed,Car
+S0089,16600,0.109,669,2400,10.8,D1,Single,Master's,Employed,Home
+S0090,13900,0.271,698,4500,15.04,C4,Single,Bachelor's,Unemployed,Debt consolidation
+S0091,51500,0.097,703,4300,13.66,C3,Married,Bachelor's,Employed,Education
+S0092,28700,0.211,725,17000,10.76,C1,Single,Bachelor's,Retired,Debt consolidation
+S0093,25100,0.243,740,12400,14.23,B5,Married,Master's,Employed,Home
+S0094,13400,0.107,689,6200,13.1,C4,Married,High School,Unemployed,Debt consolidation
+S0095,27000,0.156,686,20800,14.13,C5,Married,Bachelor's,Employed,Debt consolidation
+S0096,26300,0.146,664,12300,16.16,C5,Married,High School,Unemployed,Education
+S0097,31600,0.268,673,16000,10.71,C4,Divorced,Bachelor's,Employed,Debt consolidation
+S0098,7800,0.097,749,17000,14.93,B4,Single,High School,Unemployed,Medical
+S0099,17600,0.119,652,16100,11.83,D3,Married,Master's,Unemployed,Debt consolidation
+S0100,20500,0.174,696,14400,14.95,C4,Married,High School,Retired,Other
+S0101,28600,0.095,662,1700,14.67,D1,Single,Bachelor's,Employed,Debt consolidation
+S0102,24600,0.1,731,9600,10.61,C3,Single,Master's,Retired,Education
+S0103,36700,0.198,663,18400,13.04,D2,Single,Bachelor's,Student,Debt consolidation
+S0104,24300,0.169,637,17800,11.68,D4,Married,Bachelor's,Unemployed,Debt consolidation
+S0105,48900,0.153,673,28300,9.31,D4,Single,Bachelor's,Employed,Debt consolidation
+S0106,50900,0.232,687,1500,12.2,C4,Widowed,Bachelor's,Employed,Business
+S0107,14000,0.099,633,9600,9.83,D5,Single,High School,Employed,Debt consolidation
+S0108,20500,0.259,592,7400,11.55,F2,Single,Bachelor's,Unemployed,Medical
+S0109,34600,0.111,655,21600,9.75,D4,Single,Master's,Employed,Debt consolidation
+S0110,44400,0.259,591,17800,11.68,E5,Married,High School,Student,Debt consolidation
+S0111,14300,0.188,725,22400,12.89,C2,Married,Other,Employed,Home
+S0112,18800,0.186,661,10300,8.84,D1,Married,Bachelor's,Employed,Debt consolidation
+S0113,28900,0.162,708,24000,12.23,C4,Married,Bachelor's,Unemployed,Debt consolidation
+S0114,39100,0.2,741,3400,10.06,C1,Married,High School,Employed,Debt consolidation
+S0115,48700,0.109,687,6200,13.23,C4,Single,Master's,Unemployed,Car
+S0116,47600,0.189,745,10800,12.32,C1,Married,Bachelor's,Unemployed,Debt consolidation
+S0117,45200,0.094,684,18200,10.73,C5,Single,Bachelor's,Employed,Other
+S0118,13600,0.171,589,17100,12.83,E4,Married,Bachelor's,Employed,Education
+S0119,51400,0.315,683,6500,12.7,C4,Married,Master's,Student,Debt consolidation
+S0120,36700,0.297,667,6200,9.52,C5,Single,Master's,Employed,Other
+S0121,15600,0.099,663,20500,12.55,D3,Single,PhD,Unemployed,Debt consolidation
+S0122,23500,0.248,678,14200,13.32,C5,Divorced,Bachelor's,Employed,Home
+S0123,37000,0.159,740,5700,13.74,C1,Married,Bachelor's,Self-employed,Debt consolidation
+S0124,26900,0.13,724,700,14.5,B5,Married,High School,Employed,Debt consolidation
+S0125,28700,0.12,722,7400,13.01,C2,Single,Master's,Employed,Debt consolidation
+S0126,45500,0.132,634,7300,10.73,D5,Single,Bachelor's,Unemployed,Debt consolidation
+S0127,46200,0.132,717,23400,12.18,C1,Married,Master's,Unemployed,Other
+S0128,33700,0.282,720,9100,9.83,C3,Married,High School,Employed,Debt consolidation
+S0129,45100,0.196,641,26100,15.98,D2,Single,Bachelor's,Employed,Debt consolidation
+S0130,27600,0.096,766,14900,14.77,B1,Single,Bachelor's,Employed,Debt consolidation
+S0131,51300,0.201,668,17400,17.62,D1,Single,Master's,Employed,Other
+S0132,36400,0.16,738,5600,3.87,C1,Married,High School,Unemployed,Vacation
+S0133,51200,0.459,681,9400,10.76,C4,Married,High School,Employed,Home
+S0134,13100,0.105,678,10000,14.87,C3,Married,Bachelor's,Unemployed,Debt consolidation
+S0135,48000,0.191,707,6200,11.11,C3,Married,High School,Employed,Business
+S0136,34400,0.146,722,14700,13.96,C2,Married,Bachelor's,Unemployed,Debt consolidation
+S0137,40900,0.098,649,8600,9.38,D2,Married,Bachelor's,Employed,Debt consolidation
+S0138,19500,0.094,711,9100,13.17,C3,Married,Bachelor's,Employed,Debt consolidation
+S0139,33900,0.247,617,12100,13.36,E1,Married,Bachelor's,Employed,Debt consolidation
+S0140,24400,0.09,642,17800,9.57,D3,Married,High School,Unemployed,Debt consolidation
+S0141,16400,0.099,665,27000,10.38,C5,Married,Bachelor's,Self-employed,Car
+S0142,6900,0.137,542,9000,11.87,F4,Single,Bachelor's,Unemployed,Education
+S0143,48800,0.105,733,27200,11.19,C1,Married,High School,Employed,Debt consolidation
+S0144,39100,0.151,682,15600,11.87,C4,Married,Other,Employed,Debt consolidation
+S0145,20300,0.097,634,3400,13.17,D5,Married,Master's,Employed,Debt consolidation
+S0146,23600,0.2,698,10000,9.72,C3,Single,Master's,Employed,Debt consolidation
+S0147,29100,0.156,652,22100,9.61,D3,Married,Other,Employed,Home
+S0148,46000,0.169,631,5900,12.21,D5,Single,High School,Employed,Education
+S0149,16800,0.32,663,11900,13.97,D2,Single,Bachelor's,Unemployed,Debt consolidation
+S0150,51200,0.096,644,12100,16.43,D4,Single,Bachelor's,Retired,Car
+S0151,50100,0.135,644,7900,13.41,D3,Married,Bachelor's,Employed,Education
+S0152,23200,0.095,756,18000,9.67,B2,Divorced,Bachelor's,Employed,Debt consolidation
+S0153,37900,0.107,591,15700,10.57,E3,Single,Master's,Employed,Other
+S0154,26200,0.143,685,9000,12.73,C5,Single,Bachelor's,Unemployed,Car
+S0155,40100,0.195,687,26100,10.37,C4,Single,Bachelor's,Unemployed,Debt consolidation
+S0156,15600,0.097,685,18000,9.97,C5,Single,Bachelor's,Unemployed,Business
+S0157,29200,0.21,779,23700,13.19,B1,Married,High School,Employed,Business
+S0158,35600,0.188,565,27400,9.59,E5,Married,High School,Employed,Debt consolidation
+S0159,37200,0.137,726,13000,12.29,C2,Single,High School,Unemployed,Car
+S0160,39900,0.235,589,13400,14.08,E5,Married,High School,Employed,Debt consolidation
+S0161,48300,0.128,598,16500,9.97,D5,Single,Bachelor's,Unemployed,Other
+S0162,23000,0.337,672,3100,15.55,C3,Single,Bachelor's,Unemployed,Debt consolidation
+S0163,17800,0.298,687,22600,11.98,C4,Single,Bachelor's,Employed,Debt consolidation
+S0164,27000,0.126,688,24000,9.89,C3,Married,PhD,Unemployed,Debt consolidation
+S0165,34800,0.288,654,20000,10.6,D1,Married,Bachelor's,Employed,Education
+S0166,50900,0.198,794,15200,10.62,B1,Married,Bachelor's,Unemployed,Debt consolidation
+S0167,40700,0.147,737,23200,14.73,C1,Married,Master's,Employed,Other
+S0168,43500,0.163,692,18200,15.29,C4,Married,Bachelor's,Employed,Car
+S0169,51300,0.206,767,24000,12.64,B3,Married,Other,Unemployed,Education
+S0170,23800,0.292,653,17500,11.3,C5,Married,Master's,Unemployed,Debt consolidation
+S0171,23600,0.252,746,13700,13.64,C3,Divorced,Bachelor's,Employed,Home
+S0172,28100,0.288,673,14400,12.3,D1,Single,Bachelor's,Employed,Debt consolidation
+S0173,24500,0.123,547,18800,12.02,F5,Single,Bachelor's,Employed,Debt consolidation
+S0174,38400,0.089,757,7400,13.08,B5,Married,Bachelor's,Employed,Debt consolidation
+S0175,50500,0.094,644,24500,13.31,D4,Single,High School,Unemployed,Education
+S0176,17800,0.12,614,26700,14.02,D5,Single,High School,Student,Business
+S0177,31000,0.093,639,24700,12.84,D3,Married,Master's,Student,Debt consolidation
+S0178,39300,0.15,715,15600,10.8,C2,Married,High School,Unemployed,Debt consolidation
+S0179,30000,0.094,714,1000,15.44,C2,Single,Bachelor's,Employed,Debt consolidation
+S0180,49000,0.108,740,24400,9.9,C1,Divorced,Bachelor's,Employed,Debt consolidation
+S0181,43400,0.108,644,9200,17.17,D5,Married,Bachelor's,Self-employed,Debt consolidation
+S0182,48000,0.255,639,900,11.19,D5,Married,High School,Unemployed,Debt consolidation
+S0183,16600,0.135,762,14500,13.6,B1,Married,Bachelor's,Unemployed,Debt consolidation
+S0184,19700,0.094,644,25600,15.45,D4,Married,Master's,Employed,Debt consolidation
+S0185,14400,0.194,606,16700,14.29,E3,Single,High School,Unemployed,Education
+S0186,46500,0.27,726,10300,12.02,C1,Single,Bachelor's,Employed,Debt consolidation
+S0187,51000,0.184,634,6800,10.06,D3,Married,Bachelor's,Employed,Debt consolidation
+S0188,9700,0.089,699,15900,16.11,C4,Single,Bachelor's,Employed,Car
+S0189,45100,0.223,652,12400,11.1,D1,Single,Other,Employed,Debt consolidation
+S0190,42500,0.098,707,8000,15.1,C1,Married,Bachelor's,Self-employed,Car
+S0191,48800,0.213,670,11200,9.37,C4,Single,High School,Employed,Car
+S0192,23900,0.214,731,23100,13.42,C1,Divorced,Master's,Employed,Debt consolidation
+S0193,40900,0.179,646,16600,13.99,D5,Single,High School,Employed,Debt consolidation
+S0194,22800,0.092,567,13800,10.65,F4,Single,Other,Employed,Debt consolidation
+S0195,15000,0.118,662,7900,17.55,D3,Single,Bachelor's,Employed,Other
+S0196,43700,0.094,581,13700,15.01,E5,Single,Master's,Employed,Debt consolidation
+S0197,13000,0.201,641,4700,10.46,D2,Single,High School,Employed,Other
+S0198,40200,0.092,644,18700,7.78,D3,Married,Other,Employed,Debt consolidation
+S0199,24200,0.131,645,18200,13.23,D2,Married,High School,Employed,Other
+S0200,29700,0.192,636,11700,9.62,C5,Single,Bachelor's,Employed,Home
+S0201,48300,0.215,656,14400,11.57,D4,Single,Bachelor's,Unemployed,Debt consolidation
+S0202,23100,0.128,708,15200,11.2,C2,Married,Bachelor's,Employed,Education
+S0203,29200,0.092,591,12200,11.12,E4,Married,Master's,Unemployed,Car
+S0204,26000,0.238,730,27000,10.46,C2,Married,High School,Student,Car
+S0205,19300,0.106,619,12400,11.78,D5,Single,Other,Employed,Car
+S0206,29300,0.141,724,23600,9.89,C2,Single,Master's,Employed,Debt consolidation
+S0207,18600,0.088,713,28100,14.3,C1,Married,Bachelor's,Employed,Debt consolidation
+S0208,45300,0.107,682,13900,9.67,C4,Single,Bachelor's,Employed,Debt consolidation
+S0209,36700,0.274,675,5100,10.09,C4,Married,Bachelor's,Unemployed,Debt consolidation
+S0210,24200,0.188,588,18000,10.44,F3,Single,Bachelor's,Employed,Other
+S0211,51300,0.185,763,14500,12.78,B1,Single,Bachelor's,Unemployed,Debt consolidation
+S0212,25800,0.153,703,15300,12.06,C3,Married,Bachelor's,Self-employed,Education
+S0213,39100,0.094,644,27200,9.82,D2,Single,High School,Employed,Other
+S0214,43300,0.098,631,5700,15.49,D5,Single,High School,Unemployed,Home
+S0215,23800,0.284,759,25100,14.06,B2,Single,Bachelor's,Unemployed,Car
+S0216,9100,0.094,696,14000,15.48,C3,Single,High School,Employed,Debt consolidation
+S0217,48400,0.174,731,8800,14.19,C1,Single,Bachelor's,Employed,Debt consolidation
+S0218,50700,0.119,726,9700,11.32,C2,Married,High School,Unemployed,Business
+S0219,18300,0.189,575,10600,9.07,F2,Single,Bachelor's,Employed,Debt consolidation
+S0220,17800,0.095,743,15100,12.58,B4,Single,High School,Employed,Debt consolidation
+S0221,28400,0.093,707,26700,15.72,C4,Married,Bachelor's,Student,Debt consolidation
+S0222,36000,0.15,680,17800,15.1,C4,Single,High School,Employed,Home
+S0223,51600,0.1,685,15300,11.21,D1,Married,Bachelor's,Employed,Other
+S0224,51000,0.203,684,23600,12.06,C5,Single,Bachelor's,Student,Debt consolidation
+S0225,51500,0.558,740,14800,11.6,C2,Married,Bachelor's,Employed,Debt consolidation
+S0226,23200,0.094,652,8400,10.12,D5,Single,High School,Employed,Debt consolidation
+S0227,36100,0.099,592,12200,15.07,D5,Married,High School,Employed,Other
+S0228,28400,0.096,632,27600,11.52,D2,Single,High School,Unemployed,Debt consolidation
+S0229,22400,0.121,713,19800,10.23,C3,Married,Bachelor's,Employed,Debt consolidation
+S0230,14400,0.099,670,15200,9.79,D1,Married,High School,Employed,Business
+S0231,18200,0.162,670,26800,13.44,D2,Married,Bachelor's,Self-employed,Vacation
+S0232,26100,0.119,760,8700,14.99,B3,Married,Master's,Employed,Education
+S0233,15700,0.147,685,25100,14.07,C4,Single,High School,Employed,Debt consolidation
+S0234,17700,0.229,592,25400,10.98,F2,Married,Master's,Unemployed,Education
+S0235,13100,0.229,663,11900,12.05,D2,Single,Bachelor's,Unemployed,Car
+S0236,37100,0.097,675,13600,15.5,D2,Married,High School,Employed,Business
+S0237,30000,0.1,793,9800,11.02,B1,Married,Master's,Retired,Education
+S0238,23100,0.154,618,2800,12.84,D4,Single,Bachelor's,Employed,Medical
+S0239,31900,0.137,714,10000,12.15,C2,Married,Bachelor's,Employed,Education
+S0240,28100,0.09,724,24800,10.38,C2,Single,Bachelor's,Employed,Debt consolidation
+S0241,38700,0.19,621,6000,13.91,D5,Married,High School,Employed,Car
+S0242,49600,0.204,769,12100,14.11,B1,Married,Bachelor's,Unemployed,Vacation
+S0243,26000,0.129,650,13600,12.71,D3,Married,High School,Employed,Medical
+S0244,38100,0.094,593,6600,9.81,F4,Married,Bachelor's,Employed,Debt consolidation
+S0245,21100,0.182,761,9100,9.65,B3,Single,High School,Unemployed,Debt consolidation
+S0246,49900,0.092,783,11200,10.38,B4,Married,Bachelor's,Employed,Vacation
+S0247,36800,0.092,684,16200,11.07,C4,Married,Bachelor's,Employed,Debt consolidation
+S0248,17900,0.154,644,21200,13.67,D4,Married,Bachelor's,Unemployed,Debt consolidation
+S0249,23600,0.13,579,9200,11.15,E2,Single,Bachelor's,Employed,Other
+S0250,18000,0.38,763,13500,12.98,B1,Married,High School,Unemployed,Debt consolidation
+S0251,18600,0.099,681,14600,14.96,C5,Married,Bachelor's,Employed,Debt consolidation
+S0252,24800,0.097,790,12700,11.03,B1,Single,High School,Unemployed,Debt consolidation
+S0253,46200,0.111,695,18100,13.85,C3,Married,High School,Unemployed,Home
+S0254,28900,0.235,723,24700,13.26,C3,Single,High School,Unemployed,Car
+S0255,24100,0.181,675,10100,11.13,D1,Married,Master's,Unemployed,Debt consolidation
+S0256,28000,0.088,669,12200,13.33,C4,Single,High School,Employed,Debt consolidation
+S0257,23800,0.094,693,2800,11.92,C5,Single,Master's,Employed,Other
+S0258,43300,0.282,572,2400,13.31,F2,Married,High School,Unemployed,Education
+S0259,14000,0.153,671,16700,13.58,C3,Single,Bachelor's,Employed,Car
+S0260,24400,0.126,704,9500,15.0,C3,Single,High School,Employed,Debt consolidation
+S0261,25200,0.092,640,10700,12.01,D1,Married,High School,Employed,Debt consolidation
+S0262,18600,0.098,631,47300,11.34,D5,Single,Bachelor's,Employed,Debt consolidation
+S0263,43400,0.09,660,13800,15.41,D3,Single,Bachelor's,Unemployed,Education
+S0264,18600,0.225,653,15700,13.39,C5,Single,Master's,Unemployed,Debt consolidation
+S0265,24600,0.266,719,12400,11.43,C1,Single,Other,Unemployed,Debt consolidation
+S0266,13900,0.148,613,23400,15.21,D5,Married,High School,Unemployed,Education
+S0267,44000,0.204,737,9100,13.77,C1,Single,Bachelor's,Student,Debt consolidation
+S0268,26200,0.094,622,11100,12.13,D4,Single,Bachelor's,Employed,Debt consolidation
+S0269,38600,0.103,641,15300,11.19,D1,Single,Other,Employed,Debt consolidation
+S0270,20900,0.164,683,27300,12.04,D1,Married,Master's,Employed,Home
+S0271,11000,0.179,658,12900,8.92,D2,Married,High School,Unemployed,Debt consolidation
+S0272,25200,0.161,654,21100,15.34,D1,Single,High School,Employed,Medical
+S0273,44800,0.092,581,14000,9.37,F2,Single,Bachelor's,Unemployed,Medical
+S0274,46700,0.267,593,17600,11.87,E1,Married,High School,Employed,Debt consolidation
+S0275,25900,0.099,733,7600,11.59,C2,Single,Other,Employed,Debt consolidation
+S0276,46900,0.179,811,23800,13.51,A2,Married,Other,Unemployed,Debt consolidation
+S0277,13500,0.229,764,17900,13.25,B1,Single,Bachelor's,Employed,Vacation
+S0278,31400,0.094,685,14400,12.54,C4,Married,Master's,Self-employed,Debt consolidation
+S0279,23600,0.134,635,24300,16.31,D3,Married,High School,Employed,Business
+S0280,28500,0.164,677,9600,11.59,C3,Married,Bachelor's,Unemployed,Education
+S0281,21400,0.433,698,12100,7.89,C5,Married,High School,Employed,Debt consolidation
+S0282,48400,0.183,677,21000,12.13,C5,Single,High School,Employed,Debt consolidation
+S0283,24600,0.128,705,26300,9.78,C4,Married,Bachelor's,Unemployed,Debt consolidation
+S0284,50200,0.181,676,28700,13.18,D1,Married,Bachelor's,Self-employed,Debt consolidation
+S0285,16500,0.146,721,15300,9.66,B5,Married,High School,Employed,Car
+S0286,28300,0.094,739,19800,9.26,B5,Single,Master's,Employed,Debt consolidation
+S0287,28600,0.098,718,16200,12.48,C2,Married,High School,Employed,Debt consolidation
+S0288,40700,0.166,706,10900,15.55,C2,Married,High School,Self-employed,Medical
+S0289,25800,0.177,771,28600,14.07,B2,Married,Bachelor's,Unemployed,Debt consolidation
+S0290,29900,0.13,706,12700,15.73,C2,Married,Bachelor's,Employed,Education
+S0291,14700,0.1,590,22000,11.29,E5,Single,High School,Unemployed,Business
+S0292,24900,0.091,815,7200,15.25,A2,Married,Bachelor's,Employed,Debt consolidation
+S0293,42100,0.193,758,9600,9.54,B3,Single,Master's,Employed,Debt consolidation
+S0294,16400,0.097,632,2500,11.81,D3,Married,High School,Employed,Debt consolidation
+S0295,29100,0.185,636,11600,12.81,D5,Single,Bachelor's,Employed,Car
+S0296,22800,0.274,767,1200,12.77,B1,Single,Bachelor's,Self-employed,Debt consolidation
+S0297,18100,0.214,681,14700,9.07,C4,Married,High School,Employed,Debt consolidation
+S0298,16900,0.158,730,17000,14.7,C1,Single,Bachelor's,Employed,Debt consolidation
+S0299,45800,0.091,724,26200,10.72,C2,Married,Bachelor's,Employed,Debt consolidation
+S0300,39600,0.183,738,20800,9.25,C2,Married,Bachelor's,Employed,Debt consolidation
+S0301,26700,0.335,669,25000,13.26,D1,Married,Bachelor's,Employed,Other
+S0302,27100,0.108,734,17200,12.55,C1,Single,Bachelor's,Unemployed,Home
+S0303,42600,0.22,689,22400,12.23,C5,Married,Bachelor's,Self-employed,Car
+S0304,36300,0.149,665,13100,12.94,D4,Married,Bachelor's,Employed,Debt consolidation
+S0305,49000,0.202,674,18200,15.56,C4,Married,Bachelor's,Employed,Medical
+S0306,49200,0.188,756,12700,13.4,B2,Single,Bachelor's,Student,Business
+S0307,29500,0.107,661,17300,12.42,D2,Married,Bachelor's,Employed,Medical
+S0308,38700,0.139,748,13500,10.08,C1,Married,Bachelor's,Student,Debt consolidation
+S0309,33500,0.093,713,16000,14.19,C3,Single,High School,Unemployed,Debt consolidation
+S0310,24900,0.094,660,16200,10.13,D2,Married,Master's,Unemployed,Debt consolidation
+S0311,28900,0.105,601,16900,12.85,E4,Married,Bachelor's,Unemployed,Home
+S0312,41600,0.185,735,5900,11.37,C1,Single,High School,Employed,Education
+S0313,34100,0.122,599,5100,13.03,F3,Single,Bachelor's,Student,Debt consolidation
+S0314,37500,0.23,766,20500,11.18,B2,Married,High School,Employed,Home
+S0315,29700,0.173,654,1100,13.15,D3,Married,Bachelor's,Employed,Debt consolidation
+S0316,50500,0.259,766,14400,11.43,B1,Single,Bachelor's,Employed,Debt consolidation
+S0317,44600,0.204,559,8700,14.6,F5,Married,Bachelor's,Employed,Debt consolidation
+S0318,17100,0.13,586,7800,14.62,F1,Married,Bachelor's,Employed,Other
+S0319,45900,0.093,745,13600,14.74,C1,Married,High School,Employed,Debt consolidation
+S0320,49100,0.14,636,6000,11.57,E1,Single,Bachelor's,Unemployed,Other
+S0321,46000,0.146,637,4800,13.27,C5,Married,High School,Employed,Debt consolidation
+S0322,25700,0.094,681,17300,4.66,C5,Single,Bachelor's,Employed,Debt consolidation
+S0323,26400,0.095,685,24900,12.66,C4,Married,Other,Unemployed,Other
+S0324,23100,0.336,635,21200,14.14,D4,Married,Bachelor's,Unemployed,Car
+S0325,13800,0.216,745,24100,11.09,C1,Married,Master's,Employed,Debt consolidation
+S0326,29300,0.117,602,13200,11.8,E2,Married,Bachelor's,Employed,Debt consolidation
+S0327,46900,0.09,621,20800,11.8,E4,Single,PhD,Unemployed,Debt consolidation
+S0328,44300,0.101,791,4400,12.44,B1,Single,High School,Employed,Vacation
+S0329,38800,0.151,677,10100,14.65,D1,Married,Bachelor's,Employed,Business
+S0330,46900,0.302,594,13800,13.9,E4,Single,Bachelor's,Employed,Debt consolidation
+S0331,38700,0.09,605,15900,6.02,D5,Married,Bachelor's,Self-employed,Car
+S0332,21600,0.185,658,16200,11.48,D2,Single,Bachelor's,Unemployed,Business
+S0333,45400,0.291,665,27800,10.45,C4,Single,High School,Unemployed,Debt consolidation
+S0334,26300,0.298,745,22300,11.08,B3,Married,High School,Unemployed,Business
+S0335,48300,0.159,668,5900,3.91,C5,Married,High School,Employed,Debt consolidation
+S0336,25300,0.203,670,28200,12.8,C5,Single,Bachelor's,Employed,Education
+S0337,15900,0.178,677,13500,16.11,D1,Married,High School,Unemployed,Debt consolidation
+S0338,42800,0.09,659,21300,10.29,C4,Single,Bachelor's,Employed,Debt consolidation
+S0339,16500,0.102,672,4600,12.23,C3,Single,Bachelor's,Self-employed,Debt consolidation
+S0340,47700,0.274,749,25900,8.94,B5,Married,Bachelor's,Employed,Education
+S0341,27800,0.093,744,13600,13.92,B5,Single,Bachelor's,Unemployed,Debt consolidation
+S0342,44800,0.096,690,17600,15.32,D1,Married,Bachelor's,Unemployed,Education
+S0343,13600,0.164,607,17300,12.49,D5,Married,Bachelor's,Employed,Car
+S0344,33500,0.246,718,12300,12.98,C2,Single,Bachelor's,Employed,Debt consolidation
+S0345,39300,0.118,661,11700,13.79,D1,Married,Bachelor's,Unemployed,Car
+S0346,17100,0.16,739,7200,11.62,C1,Single,Bachelor's,Unemployed,Debt consolidation
+S0347,36500,0.328,711,7500,9.82,C3,Single,Master's,Employed,Education
+S0348,17500,0.22,688,20300,12.17,C4,Married,High School,Self-employed,Debt consolidation
+S0349,24700,0.09,653,16500,14.99,D3,Married,High School,Unemployed,Debt consolidation
+S0350,26300,0.177,692,17600,12.84,C4,Single,High School,Employed,Education
+S0351,36900,0.094,767,25300,11.0,B3,Married,Bachelor's,Self-employed,Other
+S0352,17100,0.287,715,2300,12.37,C1,Married,Bachelor's,Unemployed,Other
+S0353,18800,0.186,665,7300,11.49,C3,Married,Other,Student,Debt consolidation
+S0354,44900,0.251,705,20500,14.7,C5,Single,Bachelor's,Employed,Other
+S0355,40900,0.141,653,23300,11.9,D2,Single,Master's,Unemployed,Business
+S0356,28900,0.092,652,14300,8.72,D3,Married,Bachelor's,Retired,Debt consolidation
+S0357,24200,0.097,708,23600,7.72,C3,Married,High School,Employed,Debt consolidation
+S0358,39900,0.092,742,24400,14.17,B4,Married,Bachelor's,Employed,Debt consolidation
+S0359,29200,0.194,714,26100,12.18,D1,Single,Bachelor's,Employed,Other
+S0360,24900,0.237,656,19900,12.75,D1,Married,Bachelor's,Employed,Debt consolidation
+S0361,47800,0.133,640,26000,13.96,D5,Single,High School,Employed,Debt consolidation
+S0362,20200,0.22,726,18700,12.35,C1,Married,Bachelor's,Unemployed,Debt consolidation
+S0363,45500,0.098,646,9000,15.67,D4,Single,Bachelor's,Unemployed,Debt consolidation
+S0364,36900,0.13,717,9100,12.19,C3,Single,Bachelor's,Employed,Home
+S0365,38200,0.127,721,15300,11.16,C2,Married,Bachelor's,Unemployed,Other
+S0366,39400,0.14,469,17100,10.93,F5,Single,Master's,Retired,Education
+S0367,43800,0.09,845,5200,13.59,A1,Single,Master's,Student,Car
+S0368,48000,0.096,846,30000,12.36,A4,Married,High School,Employed,Car
+S0369,49200,0.093,637,9500,9.74,D5,Married,High School,Employed,Home
+S0370,23600,0.17,663,21500,13.17,D2,Single,Bachelor's,Unemployed,Education
+S0371,18100,0.138,760,6500,13.87,B3,Single,Bachelor's,Employed,Debt consolidation
+S0372,48500,0.502,649,1100,13.0,D1,Single,High School,Employed,Home
+S0373,20300,0.167,672,12200,18.07,D1,Married,Master's,Employed,Debt consolidation
+S0374,21400,0.097,616,48000,10.07,E3,Married,Bachelor's,Self-employed,Car
+S0375,45500,0.093,737,8300,15.2,C2,Single,Bachelor's,Employed,Other
+S0376,51100,0.179,671,1700,10.3,D2,Single,High School,Employed,Education
+S0377,46800,0.214,759,15000,14.51,B4,Married,Bachelor's,Employed,Debt consolidation
+S0378,30900,0.094,806,27500,13.32,A4,Single,Bachelor's,Unemployed,Other
+S0379,26600,0.146,687,18000,14.65,C5,Single,Bachelor's,Self-employed,Debt consolidation
+S0380,51600,0.29,662,13400,12.86,D3,Married,Bachelor's,Unemployed,Debt consolidation
+S0381,43400,0.25,595,7300,9.6,E2,Single,High School,Employed,Home
+S0382,37300,0.094,726,17500,10.35,C3,Married,High School,Employed,Car
+S0383,9000,0.141,789,15100,12.82,B1,Single,High School,Self-employed,Debt consolidation
+S0384,19700,0.234,581,31600,13.98,E5,Divorced,Bachelor's,Employed,Debt consolidation
+S0385,9600,0.161,730,16400,9.96,C2,Single,Master's,Unemployed,Debt consolidation
+S0386,48800,0.09,643,8900,13.24,D2,Single,Master's,Employed,Debt consolidation
+S0387,22800,0.116,676,20900,14.57,C5,Single,High School,Unemployed,Debt consolidation
+S0388,18300,0.104,664,26300,12.98,C4,Married,Bachelor's,Employed,Debt consolidation
+S0389,35300,0.113,690,23200,12.59,C4,Single,Bachelor's,Employed,Debt consolidation
+S0390,20200,0.325,661,15300,16.39,D2,Married,Bachelor's,Employed,Debt consolidation
+S0391,33700,0.212,750,26800,15.94,C1,Single,Master's,Student,Debt consolidation
+S0392,50400,0.536,574,14600,10.68,F2,Single,Master's,Employed,Debt consolidation
+S0393,47500,0.205,696,11300,14.08,C3,Married,Bachelor's,Employed,Home
+S0394,23200,0.304,707,9900,13.55,C4,Single,Bachelor's,Unemployed,Debt consolidation
+S0395,49000,0.126,773,6900,11.96,B5,Single,Bachelor's,Employed,Other
+S0396,27300,0.27,693,29200,12.64,C5,Married,Bachelor's,Student,Debt consolidation
+S0397,31500,0.15,674,20700,13.96,C5,Married,High School,Employed,Debt consolidation
+S0398,25300,0.21,635,28500,11.48,D4,Single,High School,Self-employed,Car
+S0399,51700,0.097,655,17200,10.87,D4,Married,High School,Unemployed,Debt consolidation
+S0400,24800,0.237,729,12600,15.71,C2,Single,Master's,Unemployed,Vacation
+S0401,43400,0.122,548,15100,10.71,F5,Single,Master's,Unemployed,Business
+S0402,36900,0.274,742,12300,14.03,B5,Single,High School,Unemployed,Debt consolidation
+S0403,39700,0.108,735,6200,13.81,C2,Single,Bachelor's,Employed,Other
+S0404,16300,0.122,678,12100,16.52,D3,Single,Bachelor's,Employed,Debt consolidation
+S0405,32900,0.144,731,4600,14.16,C2,Single,Bachelor's,Employed,Car
+S0406,51700,0.24,647,19500,14.76,C5,Single,Bachelor's,Employed,Home
+S0407,34600,0.189,633,6700,12.79,D5,Married,Bachelor's,Employed,Debt consolidation
+S0408,19800,0.1,720,13000,13.47,C3,Married,Other,Employed,Debt consolidation
+S0409,13600,0.142,713,15100,12.79,C2,Single,Master's,Employed,Business
+S0410,25300,0.225,661,17900,14.36,D4,Single,High School,Self-employed,Car
+S0411,43700,0.242,713,11400,11.66,C2,Single,High School,Employed,Debt consolidation
+S0412,11400,0.192,618,21200,15.36,E1,Single,High School,Unemployed,Other
+S0413,13400,0.111,578,9300,10.21,F4,Married,Master's,Unemployed,Debt consolidation
+S0414,38600,0.261,732,29000,10.71,C2,Single,Master's,Unemployed,Debt consolidation
+S0415,48000,0.12,679,28400,16.49,C5,Married,Bachelor's,Employed,Debt consolidation
+S0416,28500,0.188,720,6600,15.12,C1,Single,Bachelor's,Employed,Debt consolidation
+S0417,37100,0.208,686,16200,13.05,C4,Single,Other,Employed,Education
+S0418,23600,0.18,678,11100,13.33,C5,Single,High School,Unemployed,Medical
+S0419,24000,0.091,754,10200,14.11,B2,Married,Other,Unemployed,Debt consolidation
+S0420,29400,0.098,763,12900,13.25,B2,Single,Bachelor's,Employed,Debt consolidation
+S0421,21100,0.201,679,18100,9.6,C3,Single,Bachelor's,Employed,Debt consolidation
+S0422,28900,0.171,661,26400,9.65,D3,Married,Master's,Employed,Debt consolidation
+S0423,17600,0.223,661,27300,10.98,D1,Single,Bachelor's,Employed,Debt consolidation
+S0424,49300,0.183,728,14800,10.48,C2,Single,Bachelor's,Employed,Debt consolidation
+S0425,38300,0.18,657,12500,12.94,D2,Single,Bachelor's,Employed,Business
+S0426,16000,0.239,677,18700,12.4,C4,Single,Bachelor's,Unemployed,Medical
+S0427,19500,0.265,576,25400,13.45,E4,Single,Bachelor's,Student,Debt consolidation
+S0428,46500,0.105,645,18000,11.5,D4,Married,Bachelor's,Unemployed,Other
+S0429,26500,0.218,738,25500,10.65,C3,Single,High School,Self-employed,Medical
+S0430,23700,0.298,758,1400,14.65,B5,Married,Bachelor's,Employed,Medical
+S0431,11200,0.094,825,9200,9.0,A3,Single,High School,Employed,Other
+S0432,39200,0.131,646,3400,12.86,D2,Single,High School,Employed,Car
+S0433,34900,0.15,692,23700,9.82,C3,Single,Bachelor's,Retired,Debt consolidation
+S0434,46800,0.152,690,11700,15.79,C3,Married,Master's,Employed,Debt consolidation
+S0435,18300,0.231,741,17000,13.02,B5,Married,High School,Employed,Debt consolidation
+S0436,43900,0.089,671,14700,13.91,C4,Single,Bachelor's,Unemployed,Other
+S0437,46400,0.092,748,15600,9.84,C1,Single,High School,Employed,Home
+S0438,46300,0.202,650,13100,15.42,D4,Married,High School,Employed,Debt consolidation
+S0439,43700,0.103,671,7800,12.49,C4,Single,Master's,Student,Debt consolidation
+S0440,28600,0.134,638,15300,12.2,D3,Single,High School,Unemployed,Debt consolidation
+S0441,13300,0.095,618,7200,9.69,D4,Single,Bachelor's,Employed,Vacation
+S0442,38100,0.291,708,12100,12.81,C2,Single,Other,Employed,Debt consolidation
+S0443,11500,0.141,724,2500,4.13,C1,Single,Bachelor's,Employed,Business
+S0444,15600,0.092,676,12600,10.43,C5,Married,Bachelor's,Employed,Debt consolidation
+S0445,27700,0.252,725,12700,10.55,C1,Married,High School,Employed,Car
+S0446,16900,0.157,692,29500,12.46,C4,Married,Bachelor's,Employed,Car
+S0447,28800,0.099,729,26100,14.53,C1,Married,Bachelor's,Employed,Debt consolidation
+S0448,47000,0.093,674,17100,12.73,C4,Married,Other,Employed,Education
+S0449,18400,0.09,654,15900,13.54,D3,Single,Bachelor's,Unemployed,Home
+S0450,45300,0.231,712,23700,12.96,C1,Married,High School,Employed,Other
+S0451,51700,0.094,641,28800,10.16,D3,Single,Bachelor's,Employed,Debt consolidation
+S0452,12600,0.098,722,23100,14.31,C1,Single,High School,Employed,Debt consolidation
+S0453,28100,0.152,727,22500,14.15,C3,Single,Bachelor's,Employed,Other
+S0454,40600,0.092,642,15200,10.74,D2,Single,Master's,Employed,Home
+S0455,43100,0.186,708,18200,9.99,C4,Single,High School,Employed,Other
+S0456,24200,0.169,685,12700,11.35,C5,Married,Bachelor's,Unemployed,Home
+S0457,45700,0.17,740,13000,13.32,C2,Single,Master's,Employed,Home
+S0458,26400,0.117,592,16200,8.25,E5,Married,Bachelor's,Employed,Other
+S0459,20100,0.104,634,17200,12.3,D4,Single,Bachelor's,Employed,Business
+S0460,31000,0.198,653,8900,11.79,D3,Single,High School,Employed,Business
+S0461,36600,0.333,731,11500,15.81,B2,Married,Bachelor's,Unemployed,Other
+S0462,46700,0.159,643,13200,10.58,D2,Married,High School,Employed,Debt consolidation
+S0463,38900,0.257,658,17000,15.46,D3,Married,Bachelor's,Unemployed,Debt consolidation
+S0464,15500,0.095,684,2400,15.84,C4,Single,Master's,Employed,Debt consolidation
+S0465,35000,0.196,730,13600,15.5,C2,Single,Bachelor's,Employed,Medical
+S0466,25700,0.099,722,24500,13.55,C2,Married,Bachelor's,Unemployed,Debt consolidation
+S0467,40500,0.103,592,13200,14.4,E4,Married,Master's,Unemployed,Car
+S0468,13200,0.09,671,18500,14.15,D3,Married,High School,Unemployed,Other
+S0469,38600,0.271,754,13100,12.03,B1,Married,Bachelor's,Unemployed,Debt consolidation
+S0470,45100,0.095,672,22600,16.19,C4,Married,High School,Unemployed,Debt consolidation
+S0471,12800,0.099,637,11300,13.59,D3,Single,Master's,Retired,Car
+S0472,10100,0.115,620,16700,11.76,D4,Married,High School,Unemployed,Business
+S0473,48300,0.128,672,10500,12.05,C5,Single,Bachelor's,Unemployed,Debt consolidation
+S0474,48500,0.211,702,8200,10.72,C4,Widowed,High School,Retired,Business
+S0475,18500,0.092,777,16600,13.33,B3,Single,Bachelor's,Employed,Car
+S0476,49300,0.092,745,17200,13.29,B4,Married,High School,Employed,Debt consolidation
+S0477,27600,0.098,753,22900,15.96,C1,Single,Bachelor's,Unemployed,Vacation
+S0478,31100,0.238,629,8400,13.3,D5,Married,Master's,Employed,Car
+S0479,29300,0.216,619,8300,10.19,E2,Married,Other,Employed,Debt consolidation
+S0480,25500,0.247,659,20200,15.64,D1,Divorced,Master's,Employed,Debt consolidation
+S0481,48100,0.144,711,1600,13.77,C3,Single,Bachelor's,Employed,Debt consolidation
+S0482,36600,0.089,677,11800,13.21,C5,Single,Master's,Employed,Business
+S0483,49600,0.162,740,12100,11.58,C1,Single,Bachelor's,Employed,Car
+S0484,37000,0.103,689,7900,11.34,C5,Married,PhD,Unemployed,Other
+S0485,49300,0.094,804,6600,15.25,A4,Married,Bachelor's,Unemployed,Home
+S0486,30800,0.107,703,17400,13.6,C3,Married,Bachelor's,Employed,Debt consolidation
+S0487,29400,0.187,670,12500,12.29,D2,Married,Master's,Employed,Debt consolidation
+S0488,34900,0.157,676,45600,9.54,C4,Married,High School,Employed,Debt consolidation
+S0489,7600,0.19,727,16200,11.89,B5,Single,Master's,Employed,Debt consolidation
+S0490,44300,0.165,677,11100,14.29,C3,Married,Master's,Unemployed,Debt consolidation
+S0491,17400,0.157,675,12700,13.0,C4,Widowed,Master's,Employed,Debt consolidation
+S0492,50100,0.151,629,14900,14.14,D4,Single,High School,Unemployed,Home
+S0493,13100,0.199,723,22800,12.9,C1,Married,Bachelor's,Employed,Debt consolidation
+S0494,40600,0.179,678,16700,12.55,D1,Single,High School,Unemployed,Business
+S0495,44300,0.175,621,6000,11.69,D5,Single,High School,Employed,Business
+S0496,33300,0.114,677,18800,15.04,C5,Single,High School,Employed,Debt consolidation
+S0497,16000,0.098,707,9700,8.95,C5,Married,Bachelor's,Unemployed,Debt consolidation
+S0498,45800,0.2,729,7100,12.39,C1,Married,High School,Employed,Other
+S0499,25200,0.167,770,18400,14.29,B1,Divorced,Bachelor's,Unemployed,Debt consolidation
+S0500,24300,0.196,637,13500,10.43,D4,Single,High School,Unemployed,Home
+S0501,39900,0.11,688,13900,13.49,C3,Single,Bachelor's,Unemployed,Debt consolidation
+S0502,51300,0.09,652,24500,9.13,D4,Single,Bachelor's,Employed,Debt consolidation
+S0503,16100,0.201,665,3100,12.08,C5,Single,Bachelor's,Employed,Debt consolidation
+S0504,28400,0.096,692,12200,15.53,C3,Married,Master's,Unemployed,Debt consolidation
+S0505,39200,0.193,709,9600,15.3,C3,Married,Bachelor's,Employed,Car
+S0506,24100,0.091,565,3400,13.71,F3,Married,Bachelor's,Unemployed,Debt consolidation
+S0507,49300,0.093,606,18600,13.44,E3,Married,Bachelor's,Employed,Debt consolidation
+S0508,36300,0.094,729,17700,13.12,C3,Single,Bachelor's,Employed,Car
+S0509,15000,0.095,667,12800,15.59,D3,Widowed,Bachelor's,Self-employed,Medical
+S0510,17800,0.21,572,10300,15.13,F4,Single,High School,Employed,Vacation
+S0511,17500,0.09,685,14800,10.73,C4,Married,Bachelor's,Unemployed,Car
+S0512,28900,0.108,675,7800,16.86,D3,Single,Bachelor's,Unemployed,Business
+S0513,48900,0.151,656,20100,12.75,D2,Married,Bachelor's,Unemployed,Home
+S0514,16600,0.148,756,2700,15.18,B1,Single,Master's,Unemployed,Debt consolidation
+S0515,17700,0.178,729,17200,11.07,C1,Married,High School,Employed,Car
+S0516,20600,0.149,680,15300,10.6,C5,Married,Bachelor's,Employed,Other
+S0517,35000,0.094,730,10400,11.14,C2,Married,High School,Employed,Debt consolidation
+S0518,28300,0.092,748,6800,12.88,C3,Married,Bachelor's,Employed,Debt consolidation
+S0519,28000,0.2,650,13900,10.38,D2,Married,Bachelor's,Student,Car
+S0520,17500,0.104,626,17300,12.5,D4,Single,High School,Unemployed,Debt consolidation
+S0521,46300,0.095,665,13600,9.95,D1,Married,High School,Unemployed,Debt consolidation
+S0522,29500,0.105,695,18800,13.27,C5,Married,Bachelor's,Employed,Debt consolidation
+S0523,47600,0.094,754,4400,15.05,B4,Married,Bachelor's,Employed,Debt consolidation
+S0524,12000,0.197,720,14000,12.66,C3,Single,High School,Employed,Debt consolidation
+S0525,29000,0.098,710,18000,4.48,C2,Single,Bachelor's,Unemployed,Car
+S0526,26400,0.156,676,6200,12.39,C5,Single,High School,Unemployed,Education
+S0527,46800,0.125,709,11700,13.07,C2,Married,Bachelor's,Unemployed,Debt consolidation
+S0528,39900,0.155,661,17000,17.47,D3,Married,Bachelor's,Unemployed,Debt consolidation
+S0529,31300,0.265,549,17000,9.19,F5,Married,Other,Employed,Debt consolidation
+S0530,18000,0.14,629,17300,11.46,E3,Married,Bachelor's,Student,Business
+S0531,39400,0.094,677,11900,10.88,C5,Single,Bachelor's,Employed,Other
+S0532,48500,0.18,666,15300,11.35,D3,Divorced,Bachelor's,Student,Debt consolidation
+S0533,44700,0.108,746,9400,14.46,B3,Married,High School,Unemployed,Debt consolidation
+S0534,51200,0.101,719,9400,15.37,C2,Married,Bachelor's,Employed,Home
+S0535,35700,0.213,722,8100,13.99,C2,Divorced,Bachelor's,Employed,Debt consolidation
+S0536,25000,0.099,647,29200,12.47,D5,Married,PhD,Employed,Car
+S0537,21300,0.106,711,1300,16.2,C2,Single,Master's,Unemployed,Vacation
+S0538,45300,0.13,638,21100,14.7,D3,Married,Bachelor's,Employed,Debt consolidation
+S0539,45800,0.199,715,11700,16.91,C1,Married,High School,Unemployed,Debt consolidation
+S0540,37600,0.199,617,12100,13.12,D5,Married,Master's,Employed,Car
+S0541,44900,0.121,633,19800,12.75,D4,Single,Bachelor's,Employed,Debt consolidation
+S0542,29700,0.089,595,12700,11.47,E2,Married,High School,Employed,Medical
+S0543,47000,0.089,682,12800,11.44,C4,Married,Bachelor's,Employed,Debt consolidation
+S0544,40000,0.094,690,13900,13.32,C3,Married,Bachelor's,Employed,Business
+S0545,23100,0.523,747,9200,11.56,B4,Single,Bachelor's,Unemployed,Home
+S0546,35600,0.13,656,13600,13.05,D1,Single,High School,Self-employed,Debt consolidation
+S0547,38600,0.142,657,20300,12.77,D1,Married,Master's,Employed,Debt consolidation
+S0548,20200,0.182,646,1800,12.99,D1,Married,High School,Employed,Other
+S0549,49700,0.141,716,10000,11.72,C1,Married,High School,Employed,Other
+S0550,45500,0.096,653,6200,14.48,D2,Single,Master's,Unemployed,Debt consolidation
+S0551,17600,0.184,711,5400,11.59,C3,Single,High School,Unemployed,Home
+S0552,21200,0.097,693,23200,15.4,C4,Single,Bachelor's,Employed,Business
+S0553,6600,0.114,672,16300,15.04,C4,Married,Bachelor's,Unemployed,Car
+S0554,49900,0.09,660,29300,12.77,D3,Married,Master's,Employed,Medical
+S0555,18400,0.168,729,19700,14.16,C2,Divorced,High School,Unemployed,Debt consolidation
+S0556,46600,0.208,757,7600,18.33,B3,Single,Bachelor's,Employed,Other
+S0557,30700,0.112,658,8900,10.45,D3,Single,Bachelor's,Employed,Debt consolidation
+S0558,13900,0.091,694,17700,11.56,C4,Single,High School,Employed,Business
+S0559,20600,0.116,750,13400,11.24,B3,Single,Bachelor's,Self-employed,Car
+S0560,23600,0.096,642,10000,10.53,D4,Single,Bachelor's,Unemployed,Debt consolidation
+S0561,44200,0.098,604,13000,12.03,E1,Single,High School,Employed,Debt consolidation
+S0562,26300,0.173,728,10000,11.13,C1,Married,Bachelor's,Employed,Education
+S0563,17500,0.165,670,25400,10.3,C5,Single,Bachelor's,Self-employed,Debt consolidation
+S0564,50200,0.162,711,13900,10.64,C3,Single,Master's,Employed,Medical
+S0565,30800,0.127,777,6000,10.98,B1,Married,Bachelor's,Employed,Other
+S0566,14400,0.159,660,8900,9.92,D2,Single,Bachelor's,Employed,Business
+S0567,51300,0.134,700,14300,14.53,C4,Single,Master's,Unemployed,Debt consolidation
+S0568,39200,0.12,672,21700,12.75,D2,Single,Bachelor's,Employed,Education
+S0569,28600,0.092,766,22700,16.65,B2,Divorced,Bachelor's,Employed,Debt consolidation
+S0570,17600,0.233,670,16400,11.64,C3,Married,Bachelor's,Employed,Debt consolidation
+S0571,39900,0.119,676,12000,8.8,C5,Single,Bachelor's,Employed,Debt consolidation
+S0572,16100,0.221,718,7000,15.59,C1,Married,Bachelor's,Employed,Education
+S0573,49900,0.241,648,2200,8.82,D3,Married,Master's,Employed,Home
+S0574,43800,0.123,738,20300,15.62,C2,Married,Master's,Student,Debt consolidation
+S0575,40800,0.171,648,16300,12.68,D1,Married,Bachelor's,Employed,Other
+S0576,44400,0.147,714,13100,12.75,C2,Married,High School,Unemployed,Debt consolidation
+S0577,47500,0.208,735,12700,15.8,C2,Married,Bachelor's,Unemployed,Debt consolidation
+S0578,29200,0.395,564,15600,10.74,F1,Single,Master's,Employed,Debt consolidation
+S0579,45800,0.088,676,13600,13.36,C5,Married,Bachelor's,Employed,Home
+S0580,16500,0.231,684,700,11.01,C3,Divorced,Bachelor's,Employed,Debt consolidation
+S0581,40300,0.099,738,15800,12.57,B3,Single,Master's,Employed,Debt consolidation
+S0582,43800,0.098,678,15000,11.97,C5,Married,Bachelor's,Employed,Other
+S0583,20600,0.183,719,8300,11.9,C3,Single,Bachelor's,Unemployed,Business
+S0584,16600,0.099,642,13000,12.43,D1,Married,Bachelor's,Self-employed,Debt consolidation
+S0585,49100,0.141,677,27200,12.49,C3,Single,High School,Employed,Business
+S0586,48300,0.094,713,16300,14.72,C2,Single,High School,Unemployed,Education
+S0587,16500,0.09,626,16500,11.96,E1,Single,Bachelor's,Employed,Education
+S0588,35700,0.139,626,12000,12.81,D5,Single,Bachelor's,Employed,Debt consolidation
+S0589,18600,0.095,597,12000,9.97,E1,Married,High School,Employed,Debt consolidation
+S0590,20300,0.254,638,23600,11.69,D5,Single,High School,Employed,Debt consolidation
+S0591,49500,0.09,645,25000,16.17,D4,Married,Bachelor's,Unemployed,Home
+S0592,38900,0.094,660,16700,10.48,D3,Married,Bachelor's,Employed,Other
+S0593,44000,0.267,686,17000,11.33,C5,Married,High School,Employed,Other
+S0594,24200,0.099,610,16300,11.03,D4,Married,Bachelor's,Employed,Debt consolidation
+S0595,44600,0.164,659,13000,15.04,D1,Married,Master's,Employed,Debt consolidation
+S0596,39100,0.09,646,5800,14.55,C5,Single,High School,Unemployed,Debt consolidation
+S0597,25800,0.181,700,14000,12.82,C3,Married,Bachelor's,Unemployed,Debt consolidation
+S0598,30100,0.146,695,13200,10.53,C4,Single,Bachelor's,Employed,Debt consolidation
+S0599,23400,0.212,726,17100,13.84,C2,Married,Bachelor's,Unemployed,Car
+S0600,35900,0.182,723,14300,11.45,C2,Single,Master's,Employed,Debt consolidation
+S0601,19000,0.173,654,3000,10.58,C5,Married,Bachelor's,Employed,Debt consolidation
+S0602,28800,0.138,710,7200,14.58,C2,Single,Bachelor's,Employed,Debt consolidation
+S0603,47200,0.154,664,27300,11.84,C5,Single,Bachelor's,Employed,Debt consolidation
+S0604,38700,0.198,676,15200,17.62,C4,Married,Master's,Unemployed,Other
+S0605,36200,0.118,707,26500,10.87,C4,Single,High School,Employed,Debt consolidation
+S0606,16600,0.174,673,7200,14.5,D1,Single,High School,Employed,Debt consolidation
+S0607,46200,0.094,737,11600,12.81,C2,Married,Bachelor's,Self-employed,Debt consolidation
+S0608,36900,0.23,589,17100,11.74,F1,Married,High School,Unemployed,Debt consolidation
+S0609,50300,0.163,758,14100,9.58,B1,Single,Bachelor's,Employed,Business
+S0610,49600,0.095,680,16300,13.06,D1,Single,Master's,Employed,Debt consolidation
+S0611,49600,0.099,701,23800,10.93,C4,Single,PhD,Employed,Debt consolidation
+S0612,32700,0.112,598,26700,9.81,E4,Married,High School,Employed,Car
+S0613,44400,0.092,666,18300,12.43,D3,Married,Master's,Employed,Debt consolidation
+S0614,16300,0.139,589,14300,5.61,E4,Single,Master's,Unemployed,Home
+S0615,13100,0.147,744,17000,11.85,B4,Single,Bachelor's,Employed,Car
+S0616,45000,0.151,660,14100,14.46,C5,Married,Other,Employed,Other
+S0617,39200,0.124,786,22200,12.19,B1,Single,Master's,Employed,Other
+S0618,50200,0.097,735,26600,13.77,B5,Single,Bachelor's,Self-employed,Education
+S0619,24700,0.191,643,14000,12.47,D2,Divorced,High School,Employed,Debt consolidation
+S0620,30000,0.13,477,18300,11.32,F5,Single,High School,Employed,Business
+S0621,45000,0.089,633,16200,12.86,D5,Married,Bachelor's,Employed,Debt consolidation
+S0622,36500,0.193,591,20700,11.94,E3,Single,High School,Employed,Debt consolidation
+S0623,46900,0.09,758,8200,13.74,B3,Married,High School,Employed,Business
+S0624,27200,0.163,634,22700,14.56,D4,Single,Master's,Employed,Debt consolidation
+S0625,46800,0.149,734,12900,12.49,C1,Single,Bachelor's,Employed,Debt consolidation
+S0626,47400,0.259,607,23800,12.37,E3,Married,Bachelor's,Employed,Other
+S0627,48700,0.253,683,13200,11.17,D1,Single,Bachelor's,Employed,Education
+S0628,27300,0.116,586,14200,12.88,E4,Married,Master's,Employed,Debt consolidation
+S0629,48800,0.155,648,7300,12.17,D4,Married,High School,Retired,Debt consolidation
+S0630,24900,0.094,645,15900,11.61,D4,Married,High School,Unemployed,Debt consolidation
+S0631,35900,0.148,671,12100,13.76,C5,Married,Bachelor's,Unemployed,Debt consolidation
+S0632,51400,0.107,712,7000,14.12,C2,Single,Other,Employed,Debt consolidation
+S0633,38100,0.126,776,13200,10.96,B1,Single,Bachelor's,Employed,Debt consolidation
+S0634,35800,0.119,747,2800,9.7,C1,Married,Other,Employed,Education
+S0635,26200,0.255,665,500,10.94,C5,Single,Bachelor's,Employed,Debt consolidation
+S0636,30700,0.154,713,13300,12.73,C1,Married,High School,Employed,Other
+S0637,29900,0.221,709,14800,11.8,C3,Single,Master's,Employed,Debt consolidation
+S0638,39300,0.13,780,10400,11.18,B2,Single,Bachelor's,Employed,Car
+S0639,33100,0.114,663,17500,12.69,D2,Married,High School,Unemployed,Debt consolidation
+S0640,25100,0.287,709,1800,14.3,C3,Single,Bachelor's,Employed,Debt consolidation
+S0641,19300,0.11,674,8200,14.2,C5,Single,Bachelor's,Employed,Debt consolidation
+S0642,51500,0.091,821,12800,9.89,A3,Married,Bachelor's,Unemployed,Medical
+S0643,36900,0.098,680,14000,12.17,C5,Married,Bachelor's,Employed,Debt consolidation
+S0644,18400,0.19,719,15900,10.68,C2,Married,PhD,Self-employed,Business
+S0645,25500,0.129,616,15400,10.08,E2,Single,High School,Employed,Education
+S0646,38400,0.201,749,13600,10.91,B5,Single,Bachelor's,Employed,Debt consolidation
+S0647,22900,0.18,714,24400,8.86,C2,Single,Bachelor's,Employed,Business
+S0648,48500,0.249,627,11400,12.1,D3,Single,Bachelor's,Unemployed,Debt consolidation
+S0649,33200,0.095,722,1500,12.45,B5,Single,High School,Employed,Debt consolidation
+S0650,39400,0.24,627,15400,16.06,D3,Single,Bachelor's,Unemployed,Debt consolidation
+S0651,38900,0.097,705,8900,15.16,C2,Single,High School,Unemployed,Home
+S0652,18000,0.129,767,7500,13.3,B5,Married,High School,Employed,Education
+S0653,49600,0.27,678,12700,10.25,D1,Divorced,Bachelor's,Unemployed,Education
+S0654,46900,0.112,691,29700,13.01,C4,Single,Bachelor's,Employed,Home
+S0655,17600,0.155,725,13200,12.24,C2,Single,Bachelor's,Unemployed,Debt consolidation
+S0656,34800,0.117,612,19200,13.49,D5,Widowed,Bachelor's,Unemployed,Debt consolidation
+S0657,32000,0.094,608,22800,15.4,D4,Single,Bachelor's,Employed,Medical
+S0658,24900,0.145,628,15600,13.8,D5,Divorced,Bachelor's,Employed,Debt consolidation
+S0659,26600,0.092,847,25500,15.51,A5,Married,High School,Unemployed,Business
+S0660,23600,0.091,739,24500,10.77,C2,Single,Bachelor's,Retired,Home
+S0661,37400,0.131,732,13800,11.35,C1,Married,High School,Employed,Home
+S0662,28300,0.111,693,15800,15.11,C3,Single,Bachelor's,Unemployed,Education
+S0663,16200,0.214,718,12800,14.74,C3,Single,High School,Employed,Debt consolidation
+S0664,22000,0.137,685,26200,10.66,C3,Married,Bachelor's,Employed,Debt consolidation
+S0665,17700,0.114,745,6200,10.17,B4,Single,Bachelor's,Employed,Debt consolidation
+S0666,37300,0.1,735,20500,12.65,B3,Single,Other,Employed,Debt consolidation
+S0667,34200,0.243,633,28500,10.18,E3,Single,Other,Employed,Medical
+S0668,27100,0.203,674,26800,9.95,C5,Married,Bachelor's,Self-employed,Debt consolidation
+S0669,33800,0.153,697,16400,9.66,C4,Married,Bachelor's,Self-employed,Debt consolidation
+S0670,37300,0.094,740,24500,18.13,C1,Married,Bachelor's,Employed,Business
+S0671,20900,0.15,644,28100,12.68,D4,Single,Master's,Employed,Debt consolidation
+S0672,13800,0.092,751,12400,13.11,C1,Married,Bachelor's,Employed,Home
+S0673,51000,0.094,738,15200,12.05,C1,Single,Bachelor's,Employed,Debt consolidation
+S0674,18900,0.119,642,7500,13.61,D5,Married,Bachelor's,Unemployed,Vacation
+S0675,23100,0.092,715,10300,10.66,C5,Married,Master's,Employed,Debt consolidation
+S0676,40400,0.092,765,13800,11.49,B2,Married,Bachelor's,Unemployed,Debt consolidation
+S0677,51500,0.15,762,18700,11.38,B4,Single,Master's,Employed,Debt consolidation
+S0678,16900,0.206,743,15600,11.12,C1,Married,High School,Employed,Other
+S0679,27400,0.099,621,23200,12.58,D4,Divorced,Bachelor's,Employed,Debt consolidation
+S0680,47200,0.219,763,14100,11.22,B3,Married,High School,Unemployed,Other
+S0681,15600,0.095,672,29500,12.67,C5,Single,High School,Self-employed,Other
+S0682,23400,0.127,620,30000,11.68,D4,Single,Master's,Unemployed,Debt consolidation
+S0683,36700,0.117,587,12200,11.58,F1,Single,Master's,Unemployed,Other
+S0684,46500,0.199,713,17500,13.92,C2,Single,High School,Student,Car
+S0685,16300,0.151,686,22100,14.18,C5,Single,High School,Employed,Debt consolidation
+S0686,27900,0.152,686,21200,10.56,C3,Married,Other,Employed,Education
+S0687,35800,0.092,645,17000,16.14,D3,Married,Bachelor's,Employed,Car
+S0688,33700,0.097,704,1800,11.4,C1,Single,High School,Employed,Other
+S0689,32800,0.1,719,15700,13.9,C1,Married,High School,Employed,Debt consolidation
+S0690,51600,0.181,680,21900,14.51,C3,Single,Bachelor's,Unemployed,Debt consolidation
+S0691,51500,0.229,618,12600,10.85,D5,Married,Bachelor's,Employed,Debt consolidation
+S0692,20600,0.26,594,11900,11.06,E5,Married,Bachelor's,Unemployed,Debt consolidation
+S0693,23600,0.222,696,18200,13.89,C3,Married,Master's,Employed,Debt consolidation
+S0694,27400,0.213,636,13700,13.32,D3,Married,Other,Employed,Business
+S0695,16300,0.218,576,31800,11.62,F3,Single,High School,Employed,Car
+S0696,17600,0.169,732,19900,9.35,C1,Single,High School,Employed,Debt consolidation
+S0697,34600,0.091,566,15900,9.53,F4,Married,High School,Employed,Debt consolidation
+S0698,51500,0.094,674,17000,9.24,C5,Single,High School,Employed,Debt consolidation
+S0699,24400,0.092,717,14000,11.29,C3,Married,High School,Employed,Debt consolidation
+S0700,20000,0.182,636,25500,11.15,D3,Married,High School,Self-employed,Debt consolidation
+S0701,36800,0.18,628,18000,12.35,D5,Married,Bachelor's,Unemployed,Other
+S0702,24500,0.095,660,19400,12.85,D1,Single,High School,Self-employed,Debt consolidation
+S0703,9600,0.102,659,15300,10.68,D2,Married,Bachelor's,Employed,Debt consolidation
+S0704,15900,0.094,599,2500,11.71,E2,Single,Other,Employed,Medical
+S0705,47900,0.222,690,900,15.1,C4,Married,High School,Employed,Debt consolidation
+S0706,16500,0.199,825,14500,10.26,A2,Single,High School,Employed,Debt consolidation
+S0707,37900,0.18,753,2600,12.66,B2,Single,Bachelor's,Self-employed,Debt consolidation
+S0708,28000,0.161,715,26400,10.96,C1,Single,PhD,Retired,Debt consolidation
+S0709,44300,0.141,653,13900,17.09,D2,Single,High School,Employed,Debt consolidation
+S0710,30600,0.131,745,15200,10.99,C1,Single,Bachelor's,Unemployed,Debt consolidation
+S0711,22400,0.094,574,8400,10.02,F3,Single,Bachelor's,Employed,Debt consolidation
+S0712,20600,0.143,685,18100,12.94,C5,Married,Bachelor's,Unemployed,Debt consolidation
+S0713,22700,0.154,710,15100,13.75,C1,Married,Bachelor's,Unemployed,Debt consolidation
+S0714,22700,0.168,728,7800,15.2,C1,Single,Bachelor's,Unemployed,Car
+S0715,23500,0.092,766,13600,13.36,B3,Single,Master's,Employed,Business
+S0716,24500,0.259,700,4400,11.26,C3,Single,High School,Employed,Debt consolidation
+S0717,36100,0.18,694,20600,14.03,C4,Married,High School,Student,Debt consolidation
+S0718,32000,0.173,724,13100,12.04,C1,Married,Master's,Employed,Debt consolidation
+S0719,14600,0.099,752,17100,11.03,B3,Married,High School,Employed,Business
+S0720,28100,0.141,628,12500,12.78,D5,Single,High School,Unemployed,Business
+S0721,49500,0.165,730,11700,12.79,C1,Single,High School,Employed,Other
+S0722,49900,0.097,730,2100,12.79,C2,Divorced,High School,Unemployed,Debt consolidation
+S0723,25200,0.172,681,17500,10.22,C4,Married,Bachelor's,Employed,Education
+S0724,17900,0.157,743,15700,12.46,C2,Married,High School,Employed,Debt consolidation
+S0725,24400,0.199,739,10900,14.56,B2,Single,High School,Employed,Medical
+S0726,17200,0.149,615,45900,10.81,E1,Divorced,Master's,Employed,Debt consolidation
+S0727,23600,0.179,776,16100,15.17,B2,Single,Master's,Employed,Debt consolidation
+S0728,49300,0.279,679,20400,12.04,C4,Married,High School,Employed,Home
+S0729,47900,0.17,614,9600,12.02,E2,Married,High School,Employed,Debt consolidation
+S0730,28800,0.088,666,7500,14.77,C5,Married,Master's,Employed,Debt consolidation
+S0731,34000,0.092,828,18500,16.1,A5,Married,Bachelor's,Self-employed,Car
+S0732,40300,0.121,663,11800,14.98,C4,Single,Master's,Employed,Debt consolidation
+S0733,40300,0.13,776,9800,14.24,A5,Married,High School,Unemployed,Home
+S0734,39900,0.162,685,42500,11.12,C4,Married,Bachelor's,Student,Other
+S0735,43400,0.126,657,15500,11.58,D4,Married,Bachelor's,Retired,Education
+S0736,35700,0.127,735,13800,13.08,C1,Single,Bachelor's,Unemployed,Debt consolidation
+S0737,17200,0.092,649,3900,13.29,D2,Divorced,High School,Employed,Home
+S0738,39600,0.216,712,17100,14.35,C3,Single,High School,Employed,Debt consolidation
+S0739,39100,0.142,593,15600,11.89,F1,Single,High School,Unemployed,Debt consolidation
+S0740,18100,0.268,639,6800,10.36,D4,Single,Master's,Student,Car
+S0741,19700,0.252,689,16900,9.93,C5,Married,High School,Self-employed,Other
+S0742,37700,0.293,658,16900,14.98,D2,Single,Other,Employed,Debt consolidation
+S0743,26900,0.17,553,19200,12.16,F3,Single,Master's,Employed,Debt consolidation
+S0744,45700,0.091,668,16600,10.8,D1,Married,Master's,Unemployed,Debt consolidation
+S0745,24100,0.124,706,11400,9.6,C2,Single,Bachelor's,Unemployed,Home
+S0746,39000,0.143,719,20500,13.9,C2,Single,Master's,Unemployed,Debt consolidation
+S0747,36700,0.099,739,8100,15.13,C1,Single,Bachelor's,Unemployed,Debt consolidation
+S0748,16600,0.09,601,28200,10.53,E1,Single,Master's,Employed,Debt consolidation
+S0749,24100,0.189,726,19400,14.2,C2,Single,Bachelor's,Employed,Business
+S0750,26000,0.2,680,12000,13.72,C4,Married,Bachelor's,Unemployed,Debt consolidation
+S0751,24600,0.097,717,28000,10.83,B5,Married,High School,Unemployed,Debt consolidation
+S0752,15800,0.089,664,24800,8.27,D4,Widowed,Bachelor's,Employed,Car
+S0753,22800,0.186,669,4100,14.35,C5,Divorced,PhD,Unemployed,Debt consolidation
+S0754,32900,0.176,748,13300,13.41,C2,Single,Bachelor's,Employed,Debt consolidation
+S0755,21900,0.094,703,4000,13.96,C3,Single,Bachelor's,Employed,Other
+S0756,37600,0.097,693,1500,14.07,C5,Single,High School,Employed,Other
+S0757,27900,0.099,726,24100,12.92,C1,Married,High School,Employed,Debt consolidation
+S0758,28900,0.17,662,28100,15.19,C4,Single,Bachelor's,Retired,Medical
+S0759,20400,0.229,739,17000,15.88,C1,Married,Bachelor's,Employed,Debt consolidation
+S0760,45000,0.215,713,18100,11.06,C2,Married,High School,Employed,Other
+S0761,15100,0.097,730,16800,12.2,C2,Married,High School,Employed,Debt consolidation
+S0762,50100,0.111,770,17200,11.56,B2,Single,Bachelor's,Employed,Other
+S0763,35700,0.148,710,16200,10.36,C1,Single,High School,Employed,Business
+S0764,50100,0.165,712,13300,12.51,C4,Single,High School,Employed,Business
+S0765,33900,0.099,729,12100,11.95,C2,Single,Bachelor's,Employed,Debt consolidation
+S0766,26000,0.116,699,2500,13.21,C5,Single,High School,Unemployed,Debt consolidation
+S0767,26400,0.16,744,10300,16.48,B4,Single,Master's,Unemployed,Car
+S0768,49500,0.168,676,9700,12.24,C5,Married,Bachelor's,Employed,Home
+S0769,31300,0.192,648,16500,9.68,D4,Married,Bachelor's,Unemployed,Debt consolidation
+S0770,27200,0.15,652,20900,13.25,D2,Single,Other,Unemployed,Medical
+S0771,17900,0.09,754,20300,15.18,C1,Married,High School,Employed,Education
+S0772,17700,0.099,654,14900,14.89,D2,Married,Other,Employed,Other
+S0773,27900,0.151,617,17000,12.85,D5,Married,Bachelor's,Employed,Debt consolidation
+S0774,28800,0.107,672,2500,10.42,D3,Married,Bachelor's,Employed,Car
+S0775,45500,0.338,694,5400,10.47,C5,Single,Bachelor's,Employed,Debt consolidation
+S0776,16900,0.099,719,23500,8.75,C3,Married,Master's,Employed,Debt consolidation
+S0777,28900,0.231,608,14100,19.58,D5,Married,Bachelor's,Employed,Debt consolidation
+S0778,17200,0.097,677,14700,11.7,C4,Single,High School,Employed,Debt consolidation
+S0779,23500,0.198,725,12600,12.01,C1,Married,PhD,Retired,Medical
+S0780,30000,0.182,677,18300,13.93,C4,Married,Master's,Unemployed,Car
+S0781,47900,0.495,648,9800,10.1,D3,Married,Master's,Self-employed,Other
+S0782,17200,0.174,753,16000,14.61,C1,Single,High School,Employed,Other
+S0783,18400,0.264,664,14900,12.1,C5,Single,Bachelor's,Employed,Other
+S0784,40500,0.237,621,14100,10.81,D5,Single,Bachelor's,Unemployed,Car
+S0785,31900,0.117,680,11400,9.84,D2,Married,Bachelor's,Employed,Home
+S0786,15700,0.151,698,9300,15.4,C4,Married,Other,Employed,Car
+S0787,39400,0.093,714,7100,13.41,C2,Married,High School,Retired,Education
+S0788,50800,0.098,707,22400,14.75,C2,Married,High School,Student,Debt consolidation
+S0789,43400,0.239,714,4800,10.44,C2,Married,Bachelor's,Student,Debt consolidation
+S0790,51700,0.097,675,9800,12.2,D2,Single,High School,Unemployed,Car
+S0791,43600,0.111,708,12600,13.51,C3,Widowed,Other,Unemployed,Other
+S0792,25300,0.097,723,900,11.55,B5,Single,Bachelor's,Employed,Debt consolidation
+S0793,45300,0.211,728,20400,16.01,C1,Single,High School,Student,Other
+S0794,34800,0.095,717,14000,12.3,C1,Single,Bachelor's,Employed,Car
+S0795,15800,0.16,646,12200,13.63,D4,Married,Master's,Unemployed,Debt consolidation
+S0796,26200,0.096,712,12100,12.24,C3,Single,Bachelor's,Employed,Debt consolidation
+S0797,50200,0.223,725,15600,7.81,C1,Single,High School,Unemployed,Education
+S0798,38600,0.095,774,14300,14.08,B1,Single,Bachelor's,Employed,Debt consolidation
+S0799,26400,0.162,743,8000,13.49,C1,Single,Bachelor's,Employed,Home
+S0800,40600,0.29,551,14200,13.43,F5,Married,Bachelor's,Employed,Home
+S0801,39400,0.177,784,11400,13.71,B1,Married,Bachelor's,Employed,Home
+S0802,17900,0.153,672,16800,10.04,C5,Single,Master's,Employed,Car
+S0803,29000,0.191,687,17900,4.23,C5,Married,High School,Employed,Debt consolidation
+S0804,45500,0.127,616,6200,12.39,D4,Single,High School,Employed,Other
+S0805,16700,0.093,665,1100,14.0,C3,Married,High School,Student,Car
+S0806,33800,0.186,619,11500,13.02,D5,Married,High School,Employed,Debt consolidation
+S0807,16800,0.236,666,23900,11.16,D1,Married,High School,Student,Debt consolidation
+S0808,24000,0.099,647,1300,11.26,D2,Married,High School,Unemployed,Debt consolidation
+S0809,44200,0.134,637,18400,11.72,D1,Married,Bachelor's,Unemployed,Education
+S0810,26100,0.218,664,29000,8.46,D1,Single,High School,Self-employed,Other
+S0811,46200,0.101,739,2500,10.92,C1,Married,High School,Unemployed,Other
+S0812,42300,0.111,678,6200,10.3,C5,Single,Master's,Employed,Debt consolidation
+S0813,37600,0.112,653,20100,12.16,C4,Single,High School,Employed,Debt consolidation
+S0814,17700,0.095,590,17400,13.45,E2,Single,Master's,Employed,Other
+S0815,28800,0.25,655,8700,13.28,D1,Married,High School,Employed,Debt consolidation
+S0816,47900,0.169,771,14400,7.83,B2,Married,Bachelor's,Employed,Debt consolidation
+S0817,37500,0.174,760,38500,12.75,B3,Single,High School,Employed,Debt consolidation
+S0818,14600,0.196,738,2400,14.05,C1,Single,Bachelor's,Retired,Debt consolidation
+S0819,30300,0.23,732,17800,10.72,B4,Married,Bachelor's,Employed,Debt consolidation
+S0820,29200,0.146,741,16900,12.64,B2,Married,Bachelor's,Employed,Debt consolidation
+S0821,29700,0.302,448,20600,12.3,F5,Married,Master's,Employed,Debt consolidation
+S0822,27900,0.089,750,12600,15.44,B2,Married,Bachelor's,Employed,Debt consolidation
+S0823,45800,0.099,740,4200,12.04,C2,Married,Bachelor's,Employed,Debt consolidation
+S0824,32500,0.097,634,10500,16.05,E2,Single,Master's,Employed,Business
+S0825,47300,0.158,757,11000,9.32,B4,Single,Bachelor's,Unemployed,Debt consolidation
+S0826,50500,0.193,706,22900,14.21,C3,Single,Master's,Employed,Debt consolidation
+S0827,48500,0.219,641,18300,15.14,D2,Married,High School,Employed,Medical
+S0828,44400,0.341,740,3600,12.1,C1,Married,Bachelor's,Employed,Debt consolidation
+S0829,11000,0.264,588,21200,11.21,F2,Single,High School,Employed,Debt consolidation
+S0830,6500,0.135,696,17000,9.26,C2,Married,High School,Unemployed,Debt consolidation
+S0831,18300,0.142,674,10900,12.97,D4,Single,Other,Employed,Other
+S0832,30900,0.147,691,4700,14.38,C3,Single,High School,Unemployed,Vacation
+S0833,24500,0.088,747,15200,11.29,B4,Married,Bachelor's,Employed,Other
+S0834,17200,0.135,686,4800,11.75,D1,Single,PhD,Employed,Debt consolidation
+S0835,49400,0.184,723,1000,13.56,C2,Single,High School,Student,Debt consolidation
+S0836,28300,0.092,620,8300,11.1,D3,Married,High School,Student,Car
+S0837,20000,0.104,768,11400,12.98,C2,Married,Bachelor's,Employed,Debt consolidation
+S0838,30700,0.095,673,7800,11.97,D1,Married,PhD,Employed,Home
+S0839,51500,0.093,598,4400,10.84,F2,Married,High School,Employed,Home
+S0840,41900,0.111,635,17900,10.22,D4,Married,Bachelor's,Unemployed,Debt consolidation
+S0841,49300,0.131,753,16400,10.83,B4,Single,Other,Unemployed,Car
+S0842,16700,0.094,495,3100,11.35,F5,Married,Other,Employed,Debt consolidation
+S0843,43500,0.17,764,12900,13.25,B2,Married,High School,Employed,Business
+S0844,25500,0.172,724,15000,9.98,C1,Married,Bachelor's,Employed,Debt consolidation
+S0845,26200,0.515,659,20600,12.65,D1,Married,Bachelor's,Student,Home
+S0846,28900,0.184,747,14800,12.01,C1,Married,Master's,Self-employed,Debt consolidation
+S0847,29100,0.09,607,24500,13.67,E3,Single,Master's,Employed,Home
+S0848,45100,0.094,719,23500,10.43,C1,Married,Bachelor's,Employed,Debt consolidation
+S0849,24500,0.26,652,16100,12.39,D3,Single,High School,Employed,Debt consolidation
+S0850,29000,0.095,717,22300,13.25,C1,Single,PhD,Self-employed,Debt consolidation
+S0851,28400,0.098,578,18300,14.33,E3,Married,Bachelor's,Unemployed,Debt consolidation
+S0852,37000,0.134,720,9500,12.35,C5,Married,Bachelor's,Employed,Business
+S0853,34400,0.206,691,2500,11.45,C2,Divorced,Master's,Employed,Debt consolidation
+S0854,13300,0.136,737,5700,10.12,B5,Married,Master's,Employed,Debt consolidation
+S0855,47100,0.09,689,17300,12.53,C3,Single,Master's,Employed,Debt consolidation
+S0856,38000,0.118,729,7200,11.27,B5,Single,High School,Unemployed,Debt consolidation
+S0857,17800,0.291,665,14900,14.32,C5,Married,Master's,Retired,Debt consolidation
+S0858,30100,0.099,736,15300,17.06,B4,Single,Bachelor's,Self-employed,Home
+S0859,48600,0.18,753,13800,11.86,B5,Married,Bachelor's,Employed,Debt consolidation
+S0860,48000,0.107,582,27600,12.73,F1,Married,Bachelor's,Unemployed,Debt consolidation
+S0861,27500,0.091,710,23400,11.67,C3,Married,High School,Employed,Debt consolidation
+S0862,22900,0.116,654,11600,13.0,D3,Married,High School,Unemployed,Debt consolidation
+S0863,50500,0.139,753,5900,12.5,B3,Married,Bachelor's,Employed,Home
+S0864,43400,0.229,770,12300,10.57,B2,Married,Bachelor's,Employed,Other
+S0865,38900,0.097,707,9100,13.17,C3,Single,Bachelor's,Employed,Other
+S0866,27700,0.237,656,14700,12.29,D3,Married,Bachelor's,Unemployed,Debt consolidation
+S0867,47600,0.094,725,7900,12.09,C3,Single,Bachelor's,Employed,Debt consolidation
+S0868,19500,0.11,713,13800,11.51,C3,Married,High School,Unemployed,Other
+S0869,46400,0.128,632,12200,11.31,D5,Married,Bachelor's,Employed,Debt consolidation
+S0870,45300,0.292,661,13600,10.17,D3,Married,Bachelor's,Unemployed,Home
+S0871,31400,0.119,596,15200,14.13,E1,Single,Bachelor's,Employed,Debt consolidation
+S0872,26300,0.112,677,29400,12.27,C4,Married,Bachelor's,Employed,Home
+S0873,39600,0.09,645,8100,13.68,D4,Married,Bachelor's,Employed,Debt consolidation
+S0874,27000,0.099,663,3300,13.29,D2,Married,Master's,Employed,Debt consolidation
+S0875,27800,0.168,675,12100,14.49,D3,Single,High School,Employed,Home
+S0876,23900,0.186,722,18800,14.06,C2,Married,Bachelor's,Unemployed,Debt consolidation
+S0877,44900,0.128,730,21000,11.31,C1,Married,Bachelor's,Employed,Other
+S0878,17800,0.268,649,16200,12.47,D3,Single,Bachelor's,Employed,Debt consolidation
+S0879,30000,0.09,638,24000,13.69,D4,Married,Bachelor's,Employed,Debt consolidation
+S0880,28600,0.168,698,25000,14.44,C3,Single,Master's,Unemployed,Debt consolidation
+S0881,51500,0.12,703,7900,12.19,C3,Single,Bachelor's,Self-employed,Debt consolidation
+S0882,16500,0.145,675,21700,8.51,D1,Married,High School,Employed,Debt consolidation
+S0883,34700,0.111,729,22800,11.62,B4,Single,High School,Employed,Debt consolidation
+S0884,21400,0.094,646,6800,13.54,D1,Single,Bachelor's,Employed,Debt consolidation
+S0885,50400,0.095,751,17000,11.72,B1,Married,Bachelor's,Student,Other
+S0886,17000,0.093,689,16200,12.8,C4,Single,High School,Unemployed,Education
+S0887,49100,0.153,719,18700,15.21,C3,Single,Master's,Unemployed,Medical
+S0888,38100,0.343,653,10900,11.23,D2,Married,Bachelor's,Employed,Other
+S0889,19300,0.094,589,24100,9.85,E4,Married,Master's,Unemployed,Debt consolidation
+S0890,27900,0.236,708,6100,11.94,C4,Married,Bachelor's,Unemployed,Business
+S0891,24000,0.174,666,13500,11.67,C5,Single,High School,Employed,Home
+S0892,29400,0.104,678,46200,11.48,D1,Single,High School,Employed,Debt consolidation
+S0893,46300,0.095,723,30000,20.11,C4,Married,Bachelor's,Employed,Debt consolidation
+S0894,29500,0.097,675,12200,14.49,C4,Single,High School,Student,Debt consolidation
+S0895,51500,0.312,726,30200,10.62,C2,Single,PhD,Self-employed,Debt consolidation
+S0896,48900,0.156,652,13800,14.95,D2,Married,Bachelor's,Employed,Debt consolidation
+S0897,20800,0.438,683,17000,11.34,C5,Single,Master's,Unemployed,Debt consolidation
+S0898,17200,0.1,667,20300,14.09,D4,Married,High School,Employed,Debt consolidation
+S0899,39400,0.094,635,13900,12.39,D2,Married,Bachelor's,Employed,Debt consolidation
+S0900,26200,0.151,690,6400,12.02,C3,Single,Bachelor's,Employed,Debt consolidation
+S0901,23800,0.092,682,14400,12.25,C5,Married,Bachelor's,Employed,Debt consolidation
+S0902,49400,0.136,700,10500,11.09,C3,Married,Bachelor's,Unemployed,Education
+S0903,35200,0.146,689,9700,13.34,C3,Single,High School,Unemployed,Medical
+S0904,23900,0.282,654,16500,11.24,D2,Married,Bachelor's,Unemployed,Other
+S0905,34600,0.183,642,18300,12.34,D4,Single,Bachelor's,Employed,Other
+S0906,34000,0.089,687,17400,13.47,C4,Married,Master's,Unemployed,Debt consolidation
+S0907,45300,0.09,684,29500,13.12,D1,Married,Master's,Employed,Debt consolidation
+S0908,27800,0.089,643,41600,11.85,D3,Single,High School,Employed,Debt consolidation
+S0909,30400,0.151,672,18400,14.73,C5,Single,Bachelor's,Employed,Debt consolidation
+S0910,17800,0.154,571,27400,17.13,F1,Single,Bachelor's,Employed,Business
+S0911,46900,0.152,598,1700,14.68,E4,Single,Master's,Employed,Debt consolidation
+S0912,49100,0.239,608,26500,4.78,E2,Single,High School,Unemployed,Debt consolidation
+S0913,6600,0.098,637,13700,10.35,D5,Single,High School,Employed,Other
+S0914,43900,0.148,704,20200,12.61,C3,Divorced,Bachelor's,Student,Home
+S0915,51300,0.231,712,28200,14.59,C3,Single,High School,Employed,Home
+S0916,47300,0.182,726,13600,10.63,C2,Married,Master's,Unemployed,Education
+S0917,45300,0.118,678,14800,7.07,C4,Married,High School,Employed,Car
+S0918,20800,0.092,707,600,11.77,C2,Single,High School,Unemployed,Other
+S0919,51600,0.092,696,12000,10.12,C4,Single,Master's,Employed,Debt consolidation
+S0920,26500,0.294,627,4800,12.38,D5,Single,Master's,Employed,Debt consolidation
+S0921,47300,0.094,653,16700,14.18,D2,Single,Bachelor's,Employed,Business
+S0922,44700,0.09,752,9000,11.72,A5,Single,Bachelor's,Unemployed,Car
+S0923,36400,0.203,569,18300,10.01,F4,Married,Bachelor's,Unemployed,Debt consolidation
+S0924,51100,0.152,587,9000,13.36,E5,Single,Bachelor's,Unemployed,Other
+S0925,50700,0.132,689,24700,14.72,C3,Married,High School,Employed,Debt consolidation
+S0926,28600,0.171,684,7400,12.42,C5,Divorced,Bachelor's,Employed,Car
+S0927,29300,0.099,698,17700,12.06,C3,Single,Bachelor's,Employed,Debt consolidation
+S0928,48700,0.119,672,20900,13.64,D2,Married,Master's,Employed,Debt consolidation
+S0929,28800,0.103,714,9500,9.88,C2,Single,Master's,Employed,Other
+S0930,47700,0.095,668,29200,19.65,C5,Married,Master's,Employed,Debt consolidation
+S0931,22000,0.179,681,6500,12.94,C4,Single,Bachelor's,Unemployed,Other
+S0932,23500,0.12,709,23500,12.21,C2,Single,High School,Employed,Car
+S0933,26900,0.121,750,16900,13.78,B4,Single,High School,Employed,Debt consolidation
+S0934,24800,0.155,637,6800,8.94,D4,Single,Master's,Employed,Debt consolidation
+S0935,28900,0.17,673,14400,13.84,C4,Married,High School,Employed,Debt consolidation
+S0936,21400,0.201,670,23800,10.37,D1,Married,Master's,Unemployed,Home
+S0937,18100,0.18,587,21600,12.34,E3,Married,Bachelor's,Employed,Home
+S0938,26700,0.105,749,10700,9.5,C1,Married,High School,Unemployed,Debt consolidation
+S0939,18500,0.092,715,3000,12.24,C2,Single,High School,Unemployed,Home
+S0940,25700,0.161,667,9100,10.19,D1,Single,High School,Unemployed,Other
+S0941,27200,0.097,651,28100,13.26,D2,Married,Master's,Unemployed,Business
+S0942,50000,0.123,642,9100,11.59,D4,Married,Bachelor's,Unemployed,Debt consolidation
+S0943,28000,0.235,675,17300,11.61,C5,Married,High School,Unemployed,Debt consolidation
+S0944,35700,0.091,655,21200,12.23,D5,Married,High School,Employed,Medical
+S0945,49300,0.118,685,13800,13.42,C3,Single,Bachelor's,Employed,Debt consolidation
+S0946,28600,0.098,685,15000,15.4,D1,Single,High School,Unemployed,Car
+S0947,24000,0.141,690,17100,12.61,C4,Single,Master's,Self-employed,Debt consolidation
+S0948,34700,0.147,729,19100,14.31,C2,Married,High School,Employed,Debt consolidation
+S0949,46300,0.099,721,19400,4.91,B4,Single,Bachelor's,Employed,Other
+S0950,24300,0.272,617,23800,11.9,D4,Married,PhD,Unemployed,Debt consolidation
+S0951,43400,0.153,615,12000,13.01,D3,Single,High School,Unemployed,Debt consolidation
+S0952,29500,0.094,698,7200,9.87,C4,Married,Other,Unemployed,Car
+S0953,32000,0.203,679,10100,12.67,C5,Married,Bachelor's,Employed,Debt consolidation
+S0954,38100,0.174,444,11200,11.72,F5,Single,Bachelor's,Employed,Debt consolidation
+S0955,29200,0.12,654,13000,12.2,D3,Single,Master's,Self-employed,Home
+S0956,18900,0.197,634,8200,10.41,D1,Single,Bachelor's,Employed,Car
+S0957,22400,0.195,687,8100,11.85,C3,Married,Bachelor's,Employed,Debt consolidation
+S0958,13400,0.113,641,20800,3.92,D2,Single,Bachelor's,Employed,Debt consolidation
+S0959,48000,0.254,762,14900,12.81,B3,Single,High School,Employed,Debt consolidation
+S0960,38400,0.17,748,15600,10.11,B2,Married,Bachelor's,Unemployed,Debt consolidation
+S0961,49900,0.091,516,22200,13.02,F5,Single,Bachelor's,Unemployed,Debt consolidation
+S0962,25100,0.097,707,6200,13.37,C4,Single,Bachelor's,Unemployed,Debt consolidation
+S0963,34400,0.09,750,16500,10.53,B4,Married,Master's,Unemployed,Other
+S0964,34900,0.168,658,15100,10.98,D3,Single,High School,Unemployed,Debt consolidation
+S0965,17400,0.094,772,17800,8.91,B2,Single,Bachelor's,Employed,Debt consolidation
+S0966,34200,0.134,631,5400,8.69,D4,Single,Bachelor's,Student,Business
+S0967,36400,0.141,629,23300,17.34,D5,Single,Bachelor's,Employed,Other
+S0968,28300,0.091,625,12700,10.64,D5,Single,Bachelor's,Unemployed,Education
+S0969,25900,0.465,661,17300,12.71,D4,Single,High School,Unemployed,Debt consolidation
+S0970,22800,0.272,698,12000,13.1,C4,Widowed,High School,Employed,Debt consolidation
+S0971,15100,0.471,726,23600,13.09,B4,Single,High School,Employed,Medical
+S0972,36100,0.116,600,12100,10.68,F1,Single,Other,Unemployed,Education
+S0973,19800,0.105,588,2500,4.01,F4,Divorced,High School,Student,Debt consolidation
+S0974,15300,0.094,628,7600,14.0,D5,Widowed,Bachelor's,Self-employed,Debt consolidation
+S0975,51500,0.548,749,16900,11.22,B2,Married,High School,Employed,Other
+S0976,48300,0.199,827,19900,14.0,A1,Single,PhD,Employed,Business
+S0977,26200,0.094,722,12300,11.78,C2,Single,High School,Unemployed,Other
+S0978,29300,0.089,603,6700,9.81,E1,Single,Bachelor's,Employed,Debt consolidation
+S0979,20300,0.215,623,14000,12.21,D5,Married,Bachelor's,Retired,Other
+S0980,51500,0.101,671,17700,12.83,C5,Single,High School,Unemployed,Education
+S0981,24600,0.118,704,15400,13.51,C3,Married,Bachelor's,Employed,Debt consolidation
+S0982,46700,0.2,710,23300,8.71,C3,Single,Bachelor's,Employed,Debt consolidation
+S0983,43700,0.206,708,14000,11.69,C5,Single,Bachelor's,Unemployed,Car
+S0984,10500,0.148,636,14100,12.59,D5,Married,Bachelor's,Unemployed,Debt consolidation
+S0985,12600,0.229,736,20700,11.62,C2,Married,Bachelor's,Employed,Debt consolidation
+S0986,28500,0.135,727,5200,10.86,C3,Married,Bachelor's,Employed,Debt consolidation
+S0987,12100,0.127,664,3500,10.62,D1,Single,Bachelor's,Employed,Car
+S0988,49100,0.164,661,8700,15.59,D1,Single,Other,Unemployed,Home
+S0989,51200,0.147,608,23100,14.45,E3,Single,High School,Unemployed,Education
+S0990,36700,0.101,649,18100,11.5,D2,Single,Master's,Unemployed,Debt consolidation
+S0991,24700,0.191,640,17200,14.34,D4,Married,Master's,Employed,Debt consolidation
+S0992,20700,0.177,676,10600,10.06,D1,Married,Bachelor's,Unemployed,Debt consolidation
+S0993,17300,0.096,694,14900,12.91,C3,Married,High School,Unemployed,Debt consolidation
+S0994,34700,0.153,758,9800,14.21,B2,Single,High School,Employed,Debt consolidation
+S0995,17900,0.146,671,4800,9.67,C3,Married,High School,Employed,Debt consolidation
+S0996,21200,0.151,652,9400,13.38,D1,Married,Bachelor's,Employed,Medical
+S0997,41400,0.152,736,4300,10.8,C1,Married,Bachelor's,Employed,Car
+S0998,47700,0.18,619,19100,11.69,D5,Single,High School,Employed,Home
+S0999,37500,0.131,644,5900,14.12,D4,Single,Bachelor's,Unemployed,Debt consolidation
+S1000,50700,0.146,708,18300,15.24,C4,Single,Bachelor's,Employed,Home

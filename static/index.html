@@ -29,7 +29,7 @@
   .stat b i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; vertical-align: 2px; }
   .stat span { display: block; font-size: 11.5px; line-height: 1.35; color: #aab3c5; }
 
-  main { max-width: 1200px; margin: 0 auto; padding: 24px 32px 40px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: start; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: start; }
   .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 2px rgba(20,33,61,.04); }
   .card-head { padding: 18px 22px 0; }
   .card-body { padding: 16px 22px 22px; }
@@ -129,11 +129,60 @@
   .foot { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
   .foot a { color: #2f5d9a; }
 
+  .below { max-width: 1200px; margin: 0 auto; padding: 0 32px 40px; }
+  .batch .lead { margin: 6px 0 0; color: var(--muted); max-width: 820px; }
+  .upload { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+  .upload .primary { flex: none; padding: 0 20px; height: 42px; display: inline-flex; align-items: center; font-size: 14.5px; }
+  .upload .secondary { height: 42px; }
+  .linkish { background: none; border: 0; padding: 0; font: inherit; color: #2f5d9a; cursor: pointer; text-decoration: underline; }
+  .fname { font-size: 13px; color: var(--muted); }
+  .rules { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+  .batch-out { margin-top: 20px; }
+  .confirm { border: 1px solid var(--line); background: var(--paper); border-radius: 9px; padding: 14px 16px; display: grid; gap: 4px; max-width: 640px; }
+  .confirm b { color: var(--navy); }
+  .okline { color: var(--approve); font-weight: 600; font-size: 13.5px; }
+  .confirm .rowerr { font-size: 13.5px; font-weight: 600; }
+  .confirm-actions { display: flex; gap: 10px; margin-top: 10px; }
+  .confirm-actions .primary { flex: none; padding: 0 20px; height: 42px; font-size: 14.5px; }
+  .confirm-actions .secondary { height: 42px; }
+  .batch-msg { background: var(--cream); border-radius: 8px; padding: 12px 14px; font-size: 13.5px; }
+  .batch-msg.bad { background: var(--decline-bg); color: #7a2a22; }
+  .mix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0 22px; }
+  .mix div { border-radius: 8px; padding: 12px 14px; border: 1px solid var(--line); }
+  .mix b { display: block; font-size: 24px; line-height: 1.15; }
+  .mix span { display: block; font-size: 12px; color: var(--muted); }
+  .mix .Approve b { color: var(--approve); } .mix .Review b { color: var(--review); } .mix .Decline b { color: var(--decline); }
+  .mix .none { background: var(--paper); }
+  .check { border-radius: 9px; padding: 12px 16px; margin-bottom: 12px; }
+  .check b { display: block; font-size: 16px; margin-bottom: 2px; }
+  .check.good { background: var(--approve-bg); color: var(--approve); }
+  .check.some { background: var(--review-bg); color: #6d4200; }
+  .check.bad { background: var(--decline-bg); color: #7a2a22; }
+  .check.few { background: var(--cream); color: var(--ink); }
+  .tbl-wrap { overflow-x: auto; }
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .tbl th { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .tbl td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .tbl td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pill { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .pill.Stable { background: var(--approve-bg); color: var(--approve); }
+  .pill.Some { background: var(--review-bg); color: var(--review); }
+  .pill.Major { background: var(--decline-bg); color: var(--decline); }
+  .note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 24px; align-items: start; }
+  .two h3 { margin-top: 2px; }
+  .rowerr { color: var(--decline); }
+  .dl { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+  .dl .primary { flex: none; padding: 0 20px; height: 42px; font-size: 14.5px; }
+
   @media (max-width: 960px) {
     main { grid-template-columns: 1fr; padding: 16px; }
     .result { position: static; }
     .examples { grid-template-columns: repeat(3, 1fr); }
     .head { padding: 18px 16px; }
+    .two { grid-template-columns: minmax(0, 1fr); }
+    .below { padding: 0 16px 24px; }
+    .mix { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 560px) {
     .grid { grid-template-columns: 1fr; }
@@ -148,7 +197,7 @@
     <div>
       <div class="eyebrow">Predicting Loan Payback · Loan officer tool</div>
       <h1>Loan Application Scoring</h1>
-      <p>Enter one applicant to get the chance the loan is paid back, an Approve / Review / Decline decision, and the reasons behind it.</p>
+      <p>Score one applicant, or a whole file of applications, to get the chance each loan is paid back, an Approve / Review / Decline decision, and the reasons behind it.</p>
     </div>
     <div class="stats">
       <div class="stat model"><b>92%</b><span>Ranks a repaid borrower above an unpaid one (test ROC AUC 0.921)</span></div>
@@ -258,6 +307,28 @@
 
   <section class="card result" id="result"></section>
 </main>
+
+<div class="below">
+  <section class="card batch">
+    <div class="card-head">
+      <div class="step">Step 3 · For managers</div>
+      <h2>Score a whole file and check the data</h2>
+      <p class="lead">Upload a CSV of applications, one row per applicant, with the same 10 fields as the form. The page scores every row and checks whether these applicants look like the loans the model learned from.</p>
+    </div>
+    <div class="card-body">
+      <div class="upload">
+        <label class="primary" for="file">Choose CSV file</label>
+        <input id="file" type="file" accept=".csv,text/csv" hidden>
+        <button class="secondary" type="button" data-example="typical">Try example: typical file</button>
+        <button class="secondary" type="button" data-example="shifted">Try example: shifted file</button>
+        <button class="linkish" type="button" id="template">Download a blank template</button>
+        <span class="fname" id="fname"></span>
+      </div>
+      <p class="rules">Up to 10,000 rows. Column names as in the template; other columns, such as an application ID, are kept in the download but not used. The example files hold 1,000 invented applicants each; the shifted one has more unemployed, lower-income, and higher-debt applicants.</p>
+      <div class="batch-out" id="batch-out"></div>
+    </div>
+  </section>
+</div>
 
 <script>
 const NUMBERS = ["annual_income", "debt_to_income_ratio", "credit_score", "loan_amount", "interest_rate"];
@@ -388,6 +459,157 @@ form.addEventListener("submit", async e => {
     go.disabled = false; go.textContent = "Score applicant";
   }
 });
+
+const INPUTS = ["annual_income", "debt_to_income_ratio", "credit_score", "loan_amount", "interest_rate", "grade_subgrade", "marital_status", "education_level", "employment_status", "loan_purpose"];
+const TEST_SHARE = { Approve: 61.7, Review: 15.0, Decline: 23.3 };
+const batchOut = document.getElementById("batch-out");
+const fname = document.getElementById("fname");
+let scored = null;
+
+function parseCSV(text) {
+  const rows = []; let row = [], cell = "", quoted = false;
+  text = text.replace(/^\uFEFF/, "");
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else cell += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ",") { row.push(cell); cell = ""; }
+    else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && text[i + 1] === "\n") i++;
+      row.push(cell); cell = "";
+      if (row.some(v => v.trim() !== "")) rows.push(row);
+      row = [];
+    } else cell += ch;
+  }
+  row.push(cell);
+  if (row.some(v => v.trim() !== "")) rows.push(row);
+  if (!rows.length) return { columns: [], records: [] };
+  const columns = rows[0].map(c => c.trim());
+  return { columns, records: rows.slice(1).map(r => Object.fromEntries(columns.map((c, i) => [c, (r[i] ?? "").trim()]))) };
+}
+
+function toCSV(columns, records) {
+  const q = v => { const s = v === null || v === undefined ? "" : String(v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  return [columns.map(q).join(","), ...records.map(r => columns.map(c => q(r[c])).join(","))].join("\r\n");
+}
+
+function download(name, text) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+
+async function scoreFile(text, name, note = "", confirm = false) {
+  fname.textContent = name + note;
+  const { columns, records } = parseCSV(text);
+  const missing = INPUTS.filter(c => !columns.includes(c));
+  if (!records.length || missing.length === INPUTS.length) {
+    batchOut.innerHTML = `<div class="batch-msg bad"><b>This file could not be read.</b> It needs a header row with the 10 field names, as in the template.</div>`;
+    return;
+  }
+  if (records.length > 10000) {
+    batchOut.innerHTML = `<div class="batch-msg bad"><b>Too many rows (${records.length.toLocaleString()}).</b> Split the file into parts of up to 10,000 rows.</div>`;
+    return;
+  }
+  if (confirm) {
+    const extra = columns.filter(c => c && !INPUTS.includes(c));
+    batchOut.innerHTML = `<div class="confirm">
+      <div><b>${esc(name)}</b> · ${records.length.toLocaleString()} ${records.length === 1 ? "row" : "rows"}</div>
+      <div class="${missing.length ? "rowerr" : "okline"}">${missing.length ? `Missing fields: ${missing.join(", ")}. Rows without them will not be scored.` : "All 10 fields found."}</div>
+      ${extra.length ? `<div class="fname">Other columns kept in the download but not used: ${esc(extra.join(", "))}</div>` : ""}
+      <div class="confirm-actions"><button class="primary" type="button" id="go-file">Score this file</button><button class="secondary" type="button" id="cancel-file">Cancel</button></div>
+    </div>`;
+    document.getElementById("go-file").onclick = () => scoreFile(text, name, note);
+    document.getElementById("cancel-file").onclick = () => { batchOut.innerHTML = ""; fname.textContent = ""; };
+    return;
+  }
+  batchOut.innerHTML = `<div class="batch-msg">Scoring ${records.length.toLocaleString()} applications…</div>`;
+  const applicants = records.map(r => {
+    const a = {};
+    for (const c of INPUTS) {
+      if (!(c in r) || r[c] === "") continue;
+      a[c] = NUMBERS.includes(c) && r[c].replace(/[$,%\s]/g, "") !== "" && !isNaN(Number(r[c].replace(/[$,%\s]/g, ""))) ? Number(r[c].replace(/[$,%\s]/g, "")) : r[c];
+    }
+    return a;
+  });
+  const res = await fetch("/predict/batch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ applicants }) });
+  if (!res.ok) {
+    batchOut.innerHTML = `<div class="batch-msg bad"><b>The file could not be scored.</b> Check that it follows the template.</div>`;
+    return;
+  }
+  const data = await res.json();
+  scored = { name, columns, records, data };
+  showBatch(data, missing);
+}
+
+function showBatch(d, missing) {
+  const mix = d.decisions.map(x => `<div class="${x.decision}"><b>${x.count.toLocaleString()}</b><span><em>${x.decision}</em> · ${x.share_pct.toFixed(1)}% of this file</span><span>Test set: ${x.test_set_share_pct.toFixed(1)}%</span></div>`).join("")
+    + `<div class="none"><b>${d.rows_with_errors.toLocaleString()}</b><span>Rows not scored</span><span>${d.rows_with_errors ? "See the error column" : "All rows were complete"}</span></div>`;
+  const c = d.data_check;
+  const cls = { "Similar to training data": "good", "Some shift": "some", "Check before use": "bad", "Too few rows": "few" }[c.status];
+  const fields = c.fields.length ? `
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Field</th><th>This file</th><th>Training data</th><th class="n">Change (PSI)</th><th>Status</th></tr></thead>
+      <tbody>${c.fields.map(f => `<tr><td>${esc(f.field)}</td><td>${esc(f.this_file)}</td><td>${esc(f.training_data)}</td><td class="n">${f.psi.toFixed(2)}</td><td><span class="pill ${f.status.split(" ")[0]}">${f.status}</span></td></tr>`).join("")}</tbody>
+    </table></div>
+    <p class="note">Change is measured with the population stability index (PSI), a standard check in credit scoring: under 0.10 stable, 0.10 to 0.25 some shift, 0.25 or more major shift. For categories, the table shows the level that changed most.</p>` : "";
+  const idCol = scored.columns.find(x => !INPUTS.includes(x));
+  const preview = d.rows.slice(0, 10).map((r, i) => `<tr>
+      <td class="n">${r.row}</td>${idCol ? `<td>${esc(scored.records[i][idCol])}</td>` : ""}
+      <td class="n">${r.payback_probability === null ? "—" : (r.payback_probability * 100).toFixed(1) + "%"}</td>
+      <td>${r.decision ? `<span class="pill ${r.decision === "Approve" ? "Stable" : r.decision === "Review" ? "Some" : "Major"}">${r.decision}</span>` : "—"}</td>
+      <td>${r.error ? `<span class="rowerr">${esc(r.error)}</span>` : esc(r.main_risk_factors) || "—"}</td></tr>`).join("");
+  batchOut.innerHTML = `
+    <div class="two">
+      <div>
+        <h3>Decisions for ${d.rows_received.toLocaleString()} applications</h3>
+        <div class="mix">${mix}</div>
+        <h3>First ${Math.min(10, d.rows.length)} rows</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th class="n">Row</th>${idCol ? `<th>${esc(idCol)}</th>` : ""}<th class="n">Payback</th><th>Decision</th><th>Main risk factors</th></tr></thead>
+          <tbody>${preview}</tbody>
+        </table></div>
+        <div class="dl"><button class="primary" type="button" id="dl">Download all scored rows (CSV)</button>
+          <span class="fname">Adds payback probability, decision, main risk factors, and errors to every row.</span></div>
+        ${missing.length ? `<p class="note">Missing columns: ${missing.join(", ")}. Rows without them were not scored.</p>` : ""}
+      </div>
+      <div>
+        <h3>Data check: do these applicants look like the training data?</h3>
+        <div class="check ${cls}"><b>${c.status}</b>${esc(c.message)}</div>
+        ${fields}
+      </div>
+    </div>`;
+  document.getElementById("dl").onclick = () => {
+    const extra = ["payback_probability", "decision", "main_risk_factors", "error"];
+    const out = scored.records.map((r, i) => {
+      const s = d.rows[i];
+      return { ...r, payback_probability: s.payback_probability ?? "", decision: s.decision ?? "", main_risk_factors: s.main_risk_factors, error: s.error ?? "" };
+    });
+    download("scored_" + scored.name.replace(/\.csv$/i, "") + ".csv", toCSV([...scored.columns.filter(x => !extra.includes(x)), ...extra], out));
+  };
+}
+
+document.getElementById("file").addEventListener("change", async e => {
+  const f = e.target.files[0];
+  if (f) await scoreFile(await f.text(), f.name, "", true);
+  e.target.value = "";
+});
+document.querySelectorAll("[data-example]").forEach(b => b.addEventListener("click", async () => {
+  const name = b.dataset.example;
+  const text = await (await fetch("/examples/batch/" + name)).text();
+  await scoreFile(text, `batch_${name}.csv`, " (invented example)");
+}));
+document.getElementById("template").onclick = () => {
+  const row = { annual_income: 45000, debt_to_income_ratio: 0.12, credit_score: 680, loan_amount: 15000, interest_rate: 12.4, grade_subgrade: "C3", marital_status: "Single", education_level: "Bachelor's", employment_status: "Employed", loan_purpose: "Debt consolidation" };
+  download("applications_template.csv", toCSV(["application_id", ...INPUTS], [{ application_id: "APP-0001", ...row }]));
+};
 
 function show(d, outside) {
   const p = d.payback_probability * 100;

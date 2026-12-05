@@ -13,7 +13,7 @@ predicting-loan-payback/
 ├── README.md
 ├── requirements.txt          pinned packages for the analysis, the scoring app and the Docker image
 ├── .gitignore               
-├── app.py                    FastAPI app: scoring page (/) and API (/predict, /health)
+├── app.py                    FastAPI app: scoring page (/) and API (/predict, /predict/batch, /health)
 ├── static/
 │   └── index.html            the loan officer's scoring page
 ├── Dockerfile                builds the scoring service into a Docker image
@@ -22,15 +22,19 @@ predicting-loan-payback/
 ├── 02_modeling.ipynb         60/20/20 split, baselines, models, test-set checks, business impact, risk tiers
 ├── src/
 │   ├── eda_audit.py          reproducible audit and cleaning pipeline
-│   └── train.py              trains the final model and saves it to artifacts/
+│   ├── train.py              trains the final model and saves it to artifacts/
+│   └── make_batch_examples.py  writes the two invented example files for file scoring
 ├── tests/
 │   ├── test_model.py         reloads the saved model and checks its predictions
-│   └── check_api.py          tests the running API (valid and invalid requests)
+│   └── check_api.py          tests the running API (single and file scoring, data check, invalid requests)
 ├── artifacts/
 │   ├── model.joblib          saved model: encoding + LightGBM in one pipeline
-│   └── model_metadata.json   input columns, output meaning, tier cutoffs, versions, reference predictions
+│   ├── model_metadata.json   input columns, output meaning, tier cutoffs, versions, reference predictions
+│   └── reference_stats.json  aggregate statistics of the training set for comparisons and the data check (no rows)
 ├── examples/
-│   └── example_applicants.csv  five invented applicants for testing (not Kaggle data)
+│   ├── example_applicants.csv  five invented applicants for testing (not Kaggle data)
+│   ├── batch_typical.csv       1,000 invented applicants that look like the training data
+│   └── batch_shifted.csv       1,000 invented applicants with more unemployed, lower-income, higher-debt borrowers
 ├── data/
 │   └── download_data.py      downloads the Kaggle data with your own account (data files are not tracked)
 └── reports/                  figures and result tables used in the paper and slides
@@ -157,15 +161,20 @@ Step 3 already saved every table and chart inside the notebooks. Use this step o
 **Option B: GitHub (nothing to install)**
 Open `01_eda.ipynb` or `02_modeling.ipynb` on the repository page. GitHub shows the saved tables, charts and interpretations. Viewing only; it cannot rerun cells.
 
-### 5. Loan scoring app (FastAPI) and Docker
-The saved model also runs as a small web app for loan officers. It has two parts:
+### 5. Loan scoring app (FastAPI), data check (MLOps), and Docker
+The saved model also runs as a small web app for loan officers and their managers. It has three parts:
 1. **Scoring page** (`/`): a form for one applicant's 10 fields, with buttons that fill in the five invented example applicants. After **Score applicant**, it shows:
    - the **decision**: Approve (payback probability 0.89 or above), Review (0.77 to 0.89), or Decline (below 0.77), and the next step;
    - the **chance the loan is paid back**, on a bar that marks the two cutoffs;
    - how often loans in that tier were **not paid back on the held-out test set** (3.7% / 15.3% / 66.8%);
    - for Review and Decline, up to **three main risk factors**: the applicant's own details that clearly lower the score (LightGBM per-applicant contribution of at least 0.2 in log-odds). Each shows how the applicant compares with other borrowers and what the officer should check; for Decline it also shows the reason to give the applicant, in the wording of the Regulation B sample notice (Form C-1). The lender's grade and interest rate (set by the lender) and marital status (a protected basis under the Equal Credit Opportunity Act) are never listed as reasons. The comparisons use `artifacts/reference_stats.json`, aggregate statistics of the training set written by `src/train.py` (no data rows).
    Missing or out-of-range inputs (for example, a credit score above 850) are highlighted with a plain message.
-2. **API** (`POST /predict`, `GET /health`): the same scoring for other systems, documented at `/docs`. Invalid input returns status **422** with the name of the wrong field.
+2. **File scoring and data check** (Step 3 on the same page, for managers): upload a CSV of up to 10,000 applications with the same 10 columns (a blank template can be downloaded from the page). Before scoring, the page shows the file name, the number of rows, and whether all 10 fields were found; **Score this file** starts the scoring. It then shows:
+   - the number and share of **Approve / Review / Decline** decisions, next to the shares on the test set (61.7% / 15.0% / 23.3%);
+   - a **data check** that compares this group of applicants with the training data, field by field, using the population stability index (PSI): under 0.10 stable, 0.10 to 0.25 some shift, 0.25 or more major shift. A major shift means the scores are less reliable and the test-set default rates may not apply. The check uses the training-set shares in `artifacts/reference_stats.json` and needs at least 100 scored rows;
+   - a **download** of every row with the payback probability, decision, main risk factors, and an error message for rows that could not be scored.
+   Two invented example files are included: `examples/batch_typical.csv` (expected: **Similar to training data**) and `examples/batch_shifted.csv` (expected: **Check before use**, with major shifts in annual income, debt-to-income ratio, and employment status). `python src/make_batch_examples.py` rebuilds them from `artifacts/reference_stats.json` only, so they contain no Kaggle rows.
+3. **API** (`POST /predict`, `POST /predict/batch`, `GET /health`): the same scoring for other systems, documented at `/docs`. Invalid input returns status **422** with the name of the wrong field; in a batch, a bad row gets an error message and the other rows are still scored.
 
 #### 5.1 Run the app on your computer
 With the environment active, in the project folder:
@@ -174,11 +183,12 @@ python -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 Leave this terminal open. Then:
 1. Open **http://127.0.0.1:8000** and click an example, such as **B · borderline**. Expected: **Review**, 82.5% chance of payback, three risk factors.
-2. In a second terminal (environment active, project folder), run the automatic check:
+2. Scroll to **Step 3** and click **Try example: typical file**, then **Try example: shifted file**. Expected: 1,000 rows scored each time; the data check says **Similar to training data** for the typical file and **Check before use** for the shifted file.
+3. In a second terminal (environment active, project folder), run the automatic check:
    ```
    python tests/check_api.py
    ```
-   Expected: one line per invented applicant (A and E Approve, B Review, C and D Decline), three invalid requests rejected with 422, the home page available, and `All API checks passed.`
+   Expected: one line per invented applicant (A and E Approve, B Review, C and D Decline); the five applicants scored as a batch with the same results; the two example files scored with the expected data check; three invalid requests rejected with 422; the home page available; and `All API checks passed.`
 
 Press `Ctrl+C` in the first terminal to stop the app.
 
@@ -188,7 +198,7 @@ Requires Docker Desktop (running). In the project folder:
 docker build -t loan-payback-api .
 docker run --rm --name loan-payback-api -p 127.0.0.1:8000:8000 loan-payback-api
 ```
-The first build downloads a Python image and packages and can take several minutes. The image contains `app.py`, the page in `static/`, the saved model in `artifacts/`, the invented examples, and the packages in `requirements.txt`; it does not contain any Kaggle data. When the container is running, repeat steps 1 and 2 of 5.1: the results must be the same. Stop it with:
+The first build downloads a Python image and packages and can take several minutes. The image contains `app.py`, the page in `static/`, the saved model in `artifacts/`, the invented examples, and the packages in `requirements.txt`; it does not contain any Kaggle data. When the container is running, repeat steps 1 to 3 of 5.1: the results must be the same. Stop it with:
 ```
 docker stop loan-payback-api
 ```

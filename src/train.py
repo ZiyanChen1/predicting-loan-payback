@@ -48,7 +48,18 @@ def reference_stats(train_df):
             col: {level: round(rate * 100, 1) for level, rate in train_df.groupby(col)[TARGET].mean().items()}
             for col in CAT
         },
+        "share_pct_by_level": {
+            col: {level: round(share * 100, 3) for level, share in train_df[col].value_counts(normalize=True).sort_index().items()}
+            for col in CAT + ["grade_subgrade"]
+        },
+        "decile_share_pct": {col: decile_shares(train_df[col]) for col in NUM},
     }
+
+
+def decile_shares(values):
+    edges = [round(float(v), 4) for v in np.percentile(values, range(10, 100, 10))]
+    counts = np.bincount(np.searchsorted(edges, values, side="right"), minlength=10)
+    return [round(float(c) / len(values) * 100, 3) for c in counts]
 
 
 def tier(prob):

@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 ROOT = Path(__file__).resolve().parent
 MODEL = joblib.load(ROOT / "artifacts" / "model.joblib")
@@ -63,6 +63,21 @@ FACTORS = {
     "loan_purpose": ("Loan purpose", "Minor factor; confirm what the loan will be used for.", None),
 }
 HIGHER_IS_RISKIER = {"debt_to_income_ratio", "loan_amount"}
+FIELD_LABELS = {
+    "annual_income": "Annual income",
+    "debt_to_income_ratio": "Debt-to-income ratio",
+    "credit_score": "Credit score",
+    "loan_amount": "Loan amount",
+    "interest_rate": "Interest rate",
+    "grade_subgrade": "Lender's grade",
+    "marital_status": "Marital status",
+    "education_level": "Education level",
+    "employment_status": "Employment status",
+    "loan_purpose": "Loan purpose",
+}
+MAX_ROWS = 10_000
+MIN_CHECK_ROWS = 100
+EXAMPLE_FILES = {"typical": "batch_typical.csv", "shifted": "batch_shifted.csv"}
 
 
 class Applicant(BaseModel):
@@ -115,6 +130,52 @@ class Decision(BaseModel):
     main_risk_factors: list[RiskFactor]
 
 
+class BatchRequest(BaseModel):
+    applicants: list[dict] = Field(
+        min_length=1,
+        max_length=MAX_ROWS,
+        description="One object per applicant with the same 10 fields as /predict. Other columns are ignored.",
+    )
+
+
+class BatchRow(BaseModel):
+    row: int
+    payback_probability: float | None = None
+    decision: Literal["Approve", "Review", "Decline"] | None = None
+    main_risk_factors: str = ""
+    error: str | None = None
+
+
+class DecisionCount(BaseModel):
+    decision: Literal["Approve", "Review", "Decline"]
+    count: int
+    share_pct: float
+    test_set_share_pct: float
+
+
+class FieldCheck(BaseModel):
+    field: str
+    this_file: str
+    training_data: str
+    psi: float
+    status: Literal["Stable", "Some shift", "Major shift"]
+
+
+class DataCheck(BaseModel):
+    status: Literal["Similar to training data", "Some shift", "Check before use", "Too few rows"]
+    message: str
+    fields: list[FieldCheck]
+
+
+class BatchResult(BaseModel):
+    rows_received: int
+    rows_scored: int
+    rows_with_errors: int
+    decisions: list[DecisionCount]
+    data_check: DataCheck
+    rows: list[BatchRow]
+
+
 def show(name, value):
     if name in ("annual_income", "loan_amount"):
         return f"${value:,.0f}"
@@ -122,6 +183,8 @@ def show(name, value):
         return f"{value:.1f}%"
     if name == "debt_to_income_ratio":
         return f"{value:.2f}"
+    if name == "credit_score":
+        return f"{value:.0f}"
     return str(value)
 
 
@@ -143,15 +206,22 @@ def compare(name, value):
     return f"{value} borrowers repaid {rate}% of loans (all borrowers: {REFERENCE['overall_payback_pct']}%)"
 
 
-def risk_factors(row, decision, top=3):
-    features = MODEL.named_steps["prep"].transform(row)
-    contrib = MODEL.named_steps["model"].booster_.predict(features, pred_contrib=True)[0][:-1]
+def contributions(rows):
+    features = MODEL.named_steps["prep"].transform(rows)
+    return MODEL.named_steps["model"].booster_.predict(features, pred_contrib=True)[:, :-1]
+
+
+def top_factors(contrib, top=3):
     ranked = sorted(
         (pair for pair in zip(INPUT_COLUMNS, contrib) if pair[0] not in NOT_LISTED and pair[1] <= -MIN_IMPACT),
         key=lambda pair: pair[1],
     )
+    return [name for name, _ in ranked[:top]]
+
+
+def risk_factors(row, decision):
     factors = []
-    for name, _ in ranked[:top]:
+    for name in top_factors(contributions(row)[0]):
         label, check, reason = FACTORS[name]
         value = row.iloc[0][name]
         factors.append(RiskFactor(
@@ -165,15 +235,95 @@ def risk_factors(row, decision, top=3):
     return factors
 
 
+def validate(raw):
+    data = {key: value.strip() if isinstance(value, str) else value for key, value in raw.items() if key in INPUT_COLUMNS}
+    data = {key: value for key, value in data.items() if value not in ("", None)}
+    try:
+        return Applicant.model_validate(data).model_dump(), None
+    except ValidationError as error:
+        problems = []
+        for item in error.errors():
+            name = item["loc"][0] if item["loc"] else "row"
+            message = "missing" if item["type"] == "missing" else item["msg"].replace("Input should be", "must be")
+            problems.append(f"{FIELD_LABELS.get(name, name)}: {message}")
+        return None, "; ".join(problems)
+
+
+def psi(actual_pct, expected_pct):
+    actual = np.maximum(np.asarray(actual_pct, dtype=float) / 100, 1e-4)
+    expected = np.maximum(np.asarray(expected_pct, dtype=float) / 100, 1e-4)
+    return float(np.sum((actual - expected) * np.log(actual / expected)))
+
+
+def shift_status(value):
+    if value >= 0.25:
+        return "Major shift"
+    if value >= 0.10:
+        return "Some shift"
+    return "Stable"
+
+
+def check_field(name, values):
+    if name in REFERENCE["decile_share_pct"]:
+        edges = REFERENCE["percentiles"][name][10:91:10]
+        counts = np.bincount(np.searchsorted(edges, values.to_numpy(dtype=float), side="right"), minlength=10)
+        value = psi(counts / len(values) * 100, REFERENCE["decile_share_pct"][name])
+        this_file = f"Median {show(name, float(values.median()))}"
+        training = f"Median {show(name, REFERENCE['percentiles'][name][50])}"
+    else:
+        expected = pd.Series(REFERENCE["share_pct_by_level"][name])
+        actual = values.value_counts(normalize=True).mul(100).reindex(expected.index, fill_value=0)
+        value = psi(actual.to_numpy(), expected.to_numpy())
+        level = (actual - expected).abs().idxmax()
+        this_file = f"{level}: {actual[level]:.1f}%"
+        training = f"{level}: {expected[level]:.1f}%"
+    return FieldCheck(
+        field=FIELD_LABELS[name], this_file=this_file, training_data=training, psi=round(value, 3), status=shift_status(value)
+    )
+
+
+def data_check(frame):
+    if len(frame) < MIN_CHECK_ROWS:
+        return DataCheck(
+            status="Too few rows",
+            message=f"The data check needs at least {MIN_CHECK_ROWS} scored rows; this file has {len(frame)}.",
+            fields=[],
+        )
+    fields = [check_field(name, frame[name]) for name in INPUT_COLUMNS]
+    major = [f.field for f in fields if f.status == "Major shift"]
+    some = [f.field for f in fields if f.status == "Some shift"]
+    if major:
+        return DataCheck(
+            status="Check before use",
+            message=(
+                f"These applicants differ a lot from the loans the model learned from ({', '.join(major)}). "
+                "The scores are less reliable, and the test-set default rates for each tier may not apply."
+            ),
+            fields=fields,
+        )
+    if some:
+        return DataCheck(
+            status="Some shift",
+            message=f"Mostly similar to the loans the model learned from. Watch: {', '.join(some)}.",
+            fields=fields,
+        )
+    return DataCheck(
+        status="Similar to training data",
+        message="These applicants look like the loans the model learned from, so the scores and tier default rates should apply.",
+        fields=fields,
+    )
+
+
 app = FastAPI(
     title="Loan Payback Scoring API",
     description=(
-        "Scores one loan applicant with the project's LightGBM model (test ROC AUC 0.921). "
-        "Returns the payback probability, an Approve / Review / Decline decision "
+        "Scores loan applicants with the project's LightGBM model (test ROC AUC 0.921). "
+        "/predict scores one applicant: payback probability, an Approve / Review / Decline decision "
         "(cutoffs 0.89 and 0.77), and the main risk factors with what a loan officer should check. "
-        "For the point-and-click page, open the home page (/)."
+        "/predict/batch scores up to 10,000 applicants and checks whether they look like the training data "
+        "(population stability index by field). For the point-and-click page, open the home page (/)."
     ),
-    version="1.0",
+    version="1.1",
 )
 
 
@@ -186,6 +336,11 @@ def home():
 def examples():
     with open(ROOT / "examples" / "example_applicants.csv", newline="") as file:
         return list(csv.DictReader(file))
+
+
+@app.get("/examples/batch/{name}", include_in_schema=False)
+def example_file(name: Literal["typical", "shifted"]):
+    return FileResponse(ROOT / "examples" / EXAMPLE_FILES[name], media_type="text/csv", filename=EXAMPLE_FILES[name])
 
 
 @app.post("/predict", response_model=Decision, tags=["Scoring"], summary="Score one loan applicant")
@@ -202,6 +357,47 @@ def predict(applicant: Applicant):
         tier_default_rate_on_test_set=tier["default_rate"],
         tier_share_of_test_loans=tier["share_of_loans"],
         main_risk_factors=[] if decision == "Approve" else risk_factors(row, decision),
+    )
+
+
+@app.post("/predict/batch", response_model=BatchResult, tags=["Scoring"], summary="Score many applicants and check the data")
+def predict_batch(request: BatchRequest):
+    checked = [validate(raw) for raw in request.applicants]
+    rows = [BatchRow(row=i + 1, error=error) for i, (_, error) in enumerate(checked)]
+    valid = [i for i, (data, _) in enumerate(checked) if data]
+    frame = pd.DataFrame([checked[i][0] for i in valid], columns=INPUT_COLUMNS)
+    counts = dict.fromkeys(TIERS, 0)
+    if valid:
+        probs = MODEL.predict_proba(frame)[:, 1]
+        flagged = np.flatnonzero(probs < CUTOFFS["approve_at_or_above"])
+        contrib = dict(zip(flagged, contributions(frame.iloc[flagged]))) if len(flagged) else {}
+        for k, (i, prob, record) in enumerate(zip(valid, probs, frame.to_dict("records"))):
+            decision = decide(prob)
+            counts[decision] += 1
+            names = top_factors(contrib[k]) if k in contrib else []
+            rows[i] = BatchRow(
+                row=i + 1,
+                payback_probability=round(float(prob), 3),
+                decision=decision,
+                main_risk_factors="; ".join(f"{FIELD_LABELS[n]}: {show(n, record[n])}" for n in names),
+            )
+    scored = len(valid)
+    decisions = [
+        DecisionCount(
+            decision=name,
+            count=count,
+            share_pct=round(count / scored * 100, 1) if scored else 0.0,
+            test_set_share_pct=TIERS[name]["share_of_loans"],
+        )
+        for name, count in counts.items()
+    ]
+    return BatchResult(
+        rows_received=len(rows),
+        rows_scored=scored,
+        rows_with_errors=len(rows) - scored,
+        decisions=decisions,
+        data_check=data_check(frame),
+        rows=rows,
     )
 
 

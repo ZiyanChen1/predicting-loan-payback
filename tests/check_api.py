@@ -55,6 +55,26 @@ def main():
         reasons = "; ".join(f"{f['factor']}: {f['value']}" for f in body["main_risk_factors"]) or "none"
         print(f"Applicant {name}: {body['payback_probability']:.3f} -> {body['decision']} | risk factors: {reasons}")
 
+    status, body = call("/predict/batch", {"applicants": applicants})
+    assert status == 200 and body["rows_scored"] == len(applicants), "batch scoring failed"
+    for row, scored in zip(applicants, body["rows"]):
+        single = call("/predict", row)[1]
+        assert scored["payback_probability"] == single["payback_probability"], "batch and single scores differ"
+        assert scored["decision"] == single["decision"], "batch and single decisions differ"
+    print(f"Batch of {len(applicants)} examples: same scores and decisions as one at a time")
+
+    expected_checks = {"typical": "Similar to training data", "shifted": "Check before use"}
+    for name, expected in expected_checks.items():
+        with open(ROOT / "examples" / f"batch_{name}.csv", newline="") as file:
+            rows = list(csv.DictReader(file))
+        status, body = call("/predict/batch", {"applicants": rows})
+        assert status == 200 and body["rows_scored"] == len(rows), f"{name} file: scoring failed"
+        check = body["data_check"]
+        assert check["status"] == expected, f"{name} file: data check says {check['status']}"
+        mix = ", ".join(f"{d['decision']} {d['share_pct']}%" for d in body["decisions"])
+        shifted = ", ".join(f["field"] for f in check["fields"] if f["status"] == "Major shift") or "none"
+        print(f"File batch_{name}.csv: {body['rows_scored']} rows scored ({mix}) | data check: {check['status']} | major shift: {shifted}")
+
     valid = applicants[1]
     bad_inputs = {
         "credit score 900": {**valid, "credit_score": 900},
